@@ -46,21 +46,6 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap"
   />
 
-  <figure class="community-banner">
-    <Image
-      src={learningEngineeringTeam}
-      widths={[480, 768, 1200, 1600, 2098]}
-      sizes="(min-width: 76rem) 71rem, 100vw"
-      format="webp"
-      quality={90}
-      alt="Six people collaborate around a table with laptops and diagrams. Books name learning sciences, systems thinking, evidence and evaluation, human-centered design, and technology and AI; a board shows design, test, learn and improve."
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
-    />
-    <figcaption>Our competency toolbox brings learning sciences, systems thinking, evidence, human-centered design and technology together. Interdisciplinary learning engineering teams combine these tools to design, test, learn and improve.</figcaption>
-  </figure>
-
   <div class="motivation-layout">
     <div class="motivation-main">
   <section class="hero" id="argument">
@@ -68,7 +53,7 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
     <h1>System performance depends on <em>what people can do.</em></h1>
     <p class="hero-bridge motivation-purpose">Capability Matters brings people together around a shared question: how do we help people do work that matters? Explore cases, labs and design briefs, bring your experience, and help us test what works.</p>
     <p class="hero-bridge">Learning engineering connects human flourishing, learning sciences and systems engineering to improve capability. You don't need to call yourself a learning engineer to take part.</p>
-    <div class="workshop-actions"><a class="workshop-primary" href={base + "case-studies/"}>Explore a real case <span aria-hidden="true">↗</span></a><a href={base + "microgpt/#letters"}>Try a learning lab →</a></div>
+    <div class="workshop-actions"><a class="workshop-primary" href={base + "learning-map/"}>Find your starting point →</a><a href={base + "case-studies/"}>Explore a real case →</a></div>
   </section>
 
   <section class="evidence-studio" aria-labelledby="evidence-studio-title">
@@ -82,6 +67,15 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
       <details><summary>Completion records</summary><p>Completion shows participation. To assess readiness, also observe people doing representative work under the expected conditions.</p></details>
       <details><summary>Performance on representative work</summary><p>Observe the work, including exceptions and recovery. Record the tools, help and conditions so the capability claim matches the evidence.</p></details>
       <details><summary>A confidence survey</summary><p>Confidence can reveal concerns and guide support. Compare it with observed performance before using it as evidence of readiness.</p></details>
+    </div>
+  </section>
+
+  <section class="explore-collection" aria-labelledby="explore-title">
+    <h2 id="explore-title">Explore capability in practice</h2>
+    <div class="explore-grid">
+      <article><h3><a href={base + "case-studies/"}>Case studies</a></h3><p>Compare real decisions, outcomes and evidence.</p><a href={base + "case-studies/i-pass-handoff-bundle/"}>Explore the I-PASS handoff case →</a></article>
+      <article><h3><a href={base + "experiments/"}>Experiments</a></h3><p>Explore ideas through labs and projects.</p><a href={base + "andon/"}>Try the Andon Operations Lab →</a></article>
+      <article><h3><a href={base + "problems-to-prototypes/"}>Prototypes</a></h3><p>Examine capability gaps and test possible designs.</p><a href={base + "prototypes/clinical-reasoning-calibration/"}>Try clinical reasoning calibration →</a></article>
     </div>
   </section>
 
@@ -146,6 +140,21 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
   </aside>
   </div>
 
+  <figure class="community-banner">
+    <Image
+      src={learningEngineeringTeam}
+      widths={[480, 768, 1200, 1600, 2098]}
+      sizes="(min-width: 76rem) 71rem, 100vw"
+      format="webp"
+      quality={90}
+      alt="Six people collaborate around a table with laptops and diagrams. Books name learning sciences, systems thinking, evidence and evaluation, human-centered design, and technology and AI; a board shows design, test, learn and improve."
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>Our competency toolbox brings learning sciences, systems thinking, evidence, human-centered design and technology together. Interdisciplinary learning engineering teams combine these tools to design, test, learn and improve.</figcaption>
+  </figure>
+
   <CapabilityFoundations />
 
   <section class="toolbox-feature" aria-labelledby="toolbox-heading">
@@ -179,37 +188,37 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">⚕</div>
         <h3>Healthcare</h3>
-        <p>Clinicians, patients, caregivers and care teams: examine alerts, handoffs and new protocols. Use a case to ask what safe, effective care requires.</p>
+        <p>Clinicians, patients, caregivers and care teams: examine alerts, handoffs and new protocols. Use a case to ask what safe, effective care requires.</p><a href={base + "case-studies/i-pass-handoff-bundle/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">⛨</div>
         <h3>Defense &amp; National Security</h3>
-        <p>Operators, maintainers, analysts and program teams: map readiness, training and support. Explore which capability decisions belong early in a system’s life.</p>
+        <p>Operators, maintainers, analysts and program teams: map readiness, training and support. Explore which capability decisions belong early in a system’s life.</p><a href={base + "case-studies/navy-surface-warfare-readiness-reform/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">◈</div>
         <h3>Education at Scale</h3>
-        <p>Students, educators, families and learning designers: try learning activities and examine access, feedback and transfer. Bring the conditions your learners face.</p>
+        <p>Students, educators, families and learning designers: try learning activities and examine access, feedback and transfer. Bring the conditions your learners face.</p><a href={base + "case-studies/cognitive-tutor-carnegie-learning/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">✈</div>
         <h3>Aviation</h3>
-        <p>Pilots, controllers, engineers and maintenance crews: trace how automation, information and training interact. Compare decisions before a system enters service.</p>
+        <p>Pilots, controllers, engineers and maintenance crews: trace how automation, information and training interact. Compare decisions before a system enters service.</p><a href={base + "case-studies/crew-resource-management-and-cast/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">⚡</div>
         <h3>Energy</h3>
-        <p>Grid, refinery and offshore teams, engineers and communities: explore preparedness, changing conditions and recovery. Ask what people need to notice and do.</p>
+        <p>Grid, refinery and offshore teams, engineers and communities: explore preparedness, changing conditions and recovery. Ask what people need to notice and do.</p><a href={base + "case-studies/inl-turbine-control-upgrade/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">⚙</div>
         <h3>Manufacturing &amp; Industrial</h3>
-        <p>Production teams, technicians, supervisors and safety partners: try the Andon lab. Examine how signals, timely help and shared authority support improvement.</p>
+        <p>Production teams, technicians, supervisors and safety partners: try the Andon lab. Examine how signals, timely help and shared authority support improvement.</p><a href={base + "andon/"}>Explore this resource →</a>
       </div>
       <div class="domain-card" role="group" aria-roledescription="slide">
         <div class="icon" aria-hidden="true">⬡</div>
         <h3>Government &amp; Public Infrastructure</h3>
-        <p>Residents, public servants, librarians and service teams: use cases and demos to examine access, trust and service delivery. Help define what useful participation looks like.</p>
+        <p>Residents, public servants, librarians and service teams: use cases and demos to examine access, trust and service delivery. Help define what useful participation looks like.</p><a href={base + "case-studies/uk-post-office-horizon-scandal/"}>Explore this resource →</a>
       </div>
     </div>
   </section>
@@ -232,7 +241,7 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
     <h2 id="capability-note-title">What we mean by capability</h2>
     <p class="capability-note-definition">The capacity of a person, team, or human-system arrangement to accomplish valued work under stated conditions, with usable opportunities to act.</p>
     <div class="capability-note-footer">
-      <a href={base + "approach/"}>Explore the Approach <span aria-hidden="true">→</span></a>
+      <a href={base + "approach/"}>Explore the Approach <span aria-hidden="true">→</span></a> · <a href={base + "show-your-work/"}>Read the working paper →</a>
       <p>William Gray-Roncal &amp; James Diamond · Working definition for community discussion</p>
     </div>
   </section>
@@ -267,3 +276,11 @@ const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
     updatePosition();
   }
 </script>
+
+<style>
+.explore-collection { padding: 2rem 0; border-top: 1px solid var(--border); }
+.explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.explore-grid article { padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
+.explore-grid a { font-weight: 600; }
+@media (max-width: 700px) { .explore-grid { grid-template-columns: 1fr; } }
+</style>

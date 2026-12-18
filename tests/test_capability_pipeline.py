@@ -33,7 +33,7 @@ class PipelinePublicationTests(unittest.TestCase):
         self.assertNotIn('start-star', page)
         script = (ROOT / 'cases.js').read_text()
         self.assertNotIn('All eight steps', script)
-        self.assertNotIn("class=\"idx\">0'+(i+1)", script)
+        self.assertIn("String(i+1).padStart(2,'0')", script)
 
     def test_approach_in_primary_navigation(self) -> None:
         """Expose the approach in the shared desktop/mobile navigation."""

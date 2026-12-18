@@ -115,7 +115,12 @@ test('edited frozen summaries are rejected even when the outer content hash is r
 
 test('scenario grouping retains distinct task strata without pooling their outcome scores', () => {
   const second = structuredClone(sample.frozen); second.assessment.scenario.id = 'science-evidence';
-  assert.deepEqual(scenarioGroups([sample.frozen, second]).map(group => group.id), ['feedback-conversation', 'science-evidence']);
+  const groups = scenarioGroups([sample.frozen, second]);
+  assert.deepEqual(groups.map(group => group.id), [
+    'feedback-conversation · Full solution · blind-evidence-rubric 1.0.0',
+    'science-evidence · Full solution · blind-evidence-rubric 1.0.0',
+  ]);
+  assert.deepEqual(groups.map(group => group.records), [[sample.frozen], [second]]);
 });
 
 test('iteration forks verify immutable ancestry and every edited study input invalidates execution attachment', async () => {

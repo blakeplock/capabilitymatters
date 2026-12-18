@@ -57,7 +57,7 @@
     "goal": "Connect a capability gap to a testable design decision.",
     "before": "Bring one task people need to perform more reliably. Keep the task distinct from your preferred solution.",
     "steps": [
-      "Follow one worked example through Understand, Map, Design, Build, Instrument, Experiment and Evaluate; use 8. Refine throughout.",
+      "Follow one worked example through Understand, Map, Design, Build, Instrument, Experiment and Evaluate. Use 8. Refine throughout.",
       "Try a simulation branch and explain your initial decision.",
       "Inspect the consequences, revise your strategy, and compare branches."
     ],
@@ -262,8 +262,8 @@
     "example": "A learner preparing a school debate gives a two-minute opening statement. The coach asks one skeptical follow-up, highlights an unsupported inference, and invites a revised response before showing any model language.",
     "evidence": "Predefine evidence: argument quality, response to counterarguments, source use, oral confidence, transfer to live debate, and reliance on AI wording. A key disconfirming signal is: fluency improves but original reasoning, source judgment, or authentic voice declines.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "calibrated-judgment",
+      "example-aile-6471"
     ]
   },
   {
@@ -289,8 +289,8 @@
     "example": "A district considers AI feedback on middle-school writing. The sandbox distinguishes brainstorming, formative feedback, and full-text generation, then asks what evidence must remain visibly the student's own.",
     "evidence": "Predefine evidence: policy comprehension, consistency of decisions, learning-task integrity, privacy incidents, teacher workload, and equity of access. A key disconfirming signal is: rules are followed superficially but teachers and students cannot reason about new AI situations.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "edtech-alignment-auditor",
+      "human-ai-delegation-simulator"
     ]
   },
   {
@@ -316,8 +316,8 @@
     "example": "A learner is practicing inference in short texts. The family companion suggests a five-minute conversation using a familiar story or local event, then lets the family record what was easy or confusing.",
     "evidence": "Predefine evidence: strategy use, reading performance, family participation, teacher usefulness, burden, and subgroup access. A key disconfirming signal is: communication volume increases without improvement in learner strategy use or family trust.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "family-communication-studio",
+      "example-aile-0146"
     ]
   },
   {
@@ -343,8 +343,8 @@
     "example": "A small secondary school with intermittent internet uses the assistant to prepare differentiated science practice packets and teacher discussion prompts from an approved local curriculum set.",
     "evidence": "Predefine evidence: teacher time, task quality, learner performance, uptime dependence, equity of access, and fallback success. A key disconfirming signal is: the system saves time only when connectivity and technical support are already strong.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-9117",
+      "mastery-pathway-planner"
     ]
   },
   {
@@ -370,8 +370,8 @@
     "example": "In a mathematics unit, one learner receives prerequisite fraction practice, another receives a transfer problem, and both must demonstrate the same target concept through an explanation and novel problem.",
     "evidence": "Predefine evidence: mastery, time-to-mastery, transfer, teacher override patterns, opportunity gaps, and learner self-monitoring. A key disconfirming signal is: the system optimizes completion pace without improving durable mastery or equity.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "edtech-alignment-auditor",
+      "example-aile-4830"
     ]
   },
   {
@@ -397,8 +397,8 @@
     "example": "A teacher chooses whether to use AI to generate feedback on student writing, then compares three configurations: unrestricted generation, rubric-grounded suggestions, and teacher-only planning support.",
     "evidence": "Predefine evidence: scenario judgment, classroom implementation quality, policy alignment, teacher confidence calibration, and student learning evidence. A key disconfirming signal is: teachers report higher confidence but make no better instructional or risk-management decisions.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "district-ai-use-sandbox",
+      "human-ai-delegation-simulator"
     ]
   },
   {
@@ -424,8 +424,8 @@
     "example": "A new employee practices configuring a piece of enterprise equipment in a virtual environment, including one realistic fault that requires diagnosis rather than rote sequence-following.",
     "evidence": "Predefine evidence: sequence accuracy, diagnosis quality, transfer to real task, error recovery, time-to-competence, and simulator cost. A key disconfirming signal is: the simulation feels realistic but does not improve real-world performance beyond simpler practice.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "frontline-performance-diagnostic",
+      "lens-canonical-04"
     ]
   },
   {
@@ -451,8 +451,8 @@
     "example": "A simulated patient case includes an AI-generated differential diagnosis that omits a less common but consequential possibility. The learner decides whether to accept, challenge, or investigate the suggestion.",
     "evidence": "Predefine evidence: diagnostic reasoning, appropriate challenge of AI, uncertainty calibration, transfer, safety-critical misses, and explanation quality. A key disconfirming signal is: learners learn to distrust or obey the AI categorically instead of calibrating trust to evidence.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "calibrated-judgment",
+      "workflow-practice-lab"
     ]
   },
   {
@@ -478,8 +478,8 @@
     "example": "A working adult asks how dropping one course might affect progress. The navigator identifies the relevant institutional resources, explains which variables matter, and routes the student to the appropriate office for a binding answer.",
     "evidence": "Predefine evidence: correct action, successful referral, resolution time, hallucination rate, trust calibration, and access by learner group. A key disconfirming signal is: usage is high but students still miss deadlines, choose wrong actions, or avoid human support when needed.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-3601",
+      "example-aile-1744"
     ]
   },
   {
@@ -505,8 +505,8 @@
     "example": "A school family guide about mathematics practice is adapted into two languages, but also replaces unfamiliar examples, clarifies school-specific terms, and offers an audio version for families who prefer listening.",
     "evidence": "Predefine evidence: comprehension, follow-through, family trust, revision rate, educator time, and cross-language consistency. A key disconfirming signal is: translation quality improves but family understanding, participation, or trust does not.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "family-literacy-connector",
+      "example-aile-6471"
     ]
   },
   {
@@ -532,8 +532,8 @@
     "example": "A teenager learning game design alternates between coding challenges and visual design choices. The AI notices repeated debugging difficulty but offers two next-step paths rather than automatically simplifying the task.",
     "evidence": "Predefine evidence: independent project complexity, persistence, self-explanation, choice patterns, transfer, and mentor override. A key disconfirming signal is: the mentor keeps learners active but narrows exploration or makes challenge avoidance easier.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-1581",
+      "example-aile-6733"
     ]
   },
   {
@@ -559,8 +559,8 @@
     "example": "A newcomer practices asking a teacher for clarification, interpreting an assignment instruction, and contributing one idea to a group discussion before trying the same tasks in class.",
     "evidence": "Predefine evidence: communicative success, vocabulary/structure growth, classroom participation, transfer, confidence calibration, and language-support use. A key disconfirming signal is: app performance improves without more successful communication in real settings.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "family-communication-studio",
+      "example-aile-7745"
     ]
   },
   {
@@ -586,7 +586,7 @@
     "example": "A middle-school robotics unit asks learners to diagnose a robot that fails only under certain sensor conditions. The system offers progressively different representations or hints only after the learner explains a hypothesis.",
     "evidence": "Predefine evidence: independent diagnosis accuracy, quality of explanation, transfer to a novel task, time-to-help, and subgroup differences. A key disconfirming signal is: engagement rises while independent reasoning or transfer stays flat.",
     "next": [
-      "capability-pipeline",
+      "edtech-alignment-auditor",
       "evidence-to-impact-mapper"
     ]
   },
@@ -613,8 +613,8 @@
     "example": "In a global energy unit, teams advise a fictional regional summit. An AI investor, community representative, and environmental scientist each challenge the team's proposal from a different perspective.",
     "evidence": "Predefine evidence: source quality, evidence integration, perspective-taking, revision quality, participation equity, and transfer. A key disconfirming signal is: learners produce more elaborate answers but rely on AI-generated reasoning or weak sources.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "ai-debate-coach",
+      "example-aile-6471"
     ]
   },
   {
@@ -640,8 +640,8 @@
     "example": "A new analyst must choose how to handle a client request that conflicts with an internal policy. The case changes after the learner's first decision, forcing a second judgment under new constraints.",
     "evidence": "Predefine evidence: decision quality, explanation quality, error type, transfer to novel cases, time-to-competence, and expert agreement. A key disconfirming signal is: case scores improve but learners cannot explain or apply the principle outside the simulator.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "workflow-practice-lab",
+      "experttrace"
     ]
   },
   {
@@ -667,8 +667,8 @@
     "example": "A university learner asks for help with a difficult reading. Instead of summarizing immediately, the assistant asks for three claims the learner noticed, then helps compare those claims to the text.",
     "evidence": "Predefine evidence: retention, explanation quality, independent task performance, help-seeking pattern, confidence calibration, and abandonment. A key disconfirming signal is: the design changes interaction patterns but not retention or independent performance.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "curiosity-pathway-mentor",
+      "human-ai-delegation-simulator"
     ]
   },
   {
@@ -694,8 +694,8 @@
     "example": "For an early mathematics goal, the studio generates a sorting and comparison game using kitchen objects, with a visual version, a story version, and a movement-based version.",
     "evidence": "Predefine evidence: participation, concept performance, transfer to classroom, family usability, accessibility, and burden. A key disconfirming signal is: families receive more activities but participation or classroom transfer does not improve.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "family-literacy-connector",
+      "family-communication-studio"
     ]
   },
   {
@@ -721,8 +721,8 @@
     "example": "A student asks what steps are required before an international internship. The navigator gives an institution-approved checklist, asks the student to restate the next action, and flags questions that require an advisor.",
     "evidence": "Predefine evidence: comprehension, correct next action, escalation accuracy, resolution time, trust calibration, and subgroup differences. A key disconfirming signal is: users report convenience but make the same or more procedural errors.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "academic-navigation-practice",
+      "language-practice-companion"
     ]
   },
   {
@@ -748,8 +748,8 @@
     "example": "A chemistry topic becomes a neighborhood water-quality investigation in which learners select variables, interpret imperfect data, and explain what they still cannot conclude.",
     "evidence": "Predefine evidence: question quality, evidence use, transfer, content mastery, persistence, and learner agency. A key disconfirming signal is: projects feel engaging but required knowledge or independent inquiry does not improve.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "curiosity-pathway-mentor",
+      "example-aile-4830"
     ]
   },
   {
@@ -775,7 +775,7 @@
     "example": "A literacy app asks learners to tap vocabulary definitions. The auditor identifies that the lesson target is inferential reading and proposes a short evidence-based explanation task before the app is used.",
     "evidence": "Predefine evidence: objective-task alignment, quality of learner evidence, teacher decision quality, student performance, and tool abandonment. A key disconfirming signal is: teachers produce better-looking lesson plans but learner actions and outcomes remain unchanged.",
     "next": [
-      "capability-pipeline",
+      "example-aile-4830",
       "evidence-to-impact-mapper"
     ]
   },
@@ -802,8 +802,8 @@
     "example": "A social studies task can be rendered with simplified navigation, visual supports, text-to-speech-ready structure, and alternative response formats while keeping the same evidence-based reasoning goal.",
     "evidence": "Predefine evidence: task access, target performance, participation, learner preference, educator time, and inappropriate simplification rate. A key disconfirming signal is: materials become easier to access but the target capability is diluted or mismeasured.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-9117",
+      "example-aile-1744"
     ]
   },
   {
@@ -829,8 +829,8 @@
     "example": "A junior professional receives a time-sensitive client request with incomplete information. The simulator forces a decision about what to ask, what to escalate, and what can safely be done now.",
     "evidence": "Predefine evidence: decision quality, escalation judgment, rationale, transfer to new cases, supervisor rework, and confidence calibration. A key disconfirming signal is: learners master simulator patterns without improving judgment or reducing supervisor rework.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "frontline-performance-diagnostic",
+      "example-aile-4862"
     ]
   },
   {
@@ -856,8 +856,8 @@
     "example": "An operations team captures how experienced staff triage an ambiguous incoming request, then turns that logic into a five-minute scenario and a one-page decision aid for new hires.",
     "evidence": "Predefine evidence: time-to-readiness, decision quality, expert review corrections, job-aid use, transfer, and rework. A key disconfirming signal is: content production accelerates but the extracted guidance does not improve real work.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "experttrace",
+      "frontline-performance-diagnostic"
     ]
   },
   {
@@ -883,8 +883,8 @@
     "example": "A learner struggling with a biological process receives a simple causal diagram and then a concrete analogy; the system asks the learner to map each part of the analogy back to the actual mechanism.",
     "evidence": "Predefine evidence: explanation quality, misconception reduction, transfer, hint dependence, and representation sequence. A key disconfirming signal is: learners report clearer explanations but cannot solve or explain a novel application.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-4220",
+      "language-practice-companion"
     ]
   },
   {
@@ -910,8 +910,8 @@
     "example": "Before a language-and-culture seminar, learners test how a phrase may be interpreted by different audiences, identify what evidence supports a claim, and prepare one genuine question for peers.",
     "evidence": "Predefine evidence: participation distribution, evidence use, listening/revision behaviors, perceived belonging, bias incidents, and facilitator workload. A key disconfirming signal is: discussion becomes more polished but less authentic, diverse, or willing to surface disagreement.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "ai-debate-coach",
+      "family-communication-studio"
     ]
   },
   {
@@ -937,8 +937,8 @@
     "example": "A module requires a long video, timed discussion post, and complex drag-and-drop task. The checker identifies bandwidth, captioning, timing, and input-method barriers and suggests equivalent evidence-producing alternatives.",
     "evidence": "Predefine evidence: barrier rate, completion, target performance, accommodation requests, designer time, and false-positive rate. A key disconfirming signal is: technical accessibility improves while meaningful participation or learning outcomes remain unchanged.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-4220",
+      "offline-practice-packet"
     ]
   },
   {
@@ -964,8 +964,8 @@
     "example": "A student interested in audio production sees several pathways: a short school-based project, a local studio visit, and a supported internship, each with explicit preparation tasks and access requirements.",
     "evidence": "Predefine evidence: opportunity access, completion, learner choice, accommodation fit, equity across groups, and post-transition outcomes. A key disconfirming signal is: recommendations reproduce existing opportunity gaps or steer learners toward narrower options.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "example-aile-4220",
+      "academic-navigation-practice"
     ]
   },
   {
@@ -991,8 +991,8 @@
     "example": "A language lesson is reorganized into a twelve-minute challenge, a choice of creative response, a quick feedback checkpoint, and a second challenge that increases difficulty if the learner chooses to continue.",
     "evidence": "Predefine evidence: persistence, target performance, voluntary re-engagement, autonomy/competence measures, and subgroup patterns. A key disconfirming signal is: time-on-task increases while learning, agency, or intrinsic interest declines.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "curiosity-pathway-mentor",
+      "example-aile-6733"
     ]
   },
   {
@@ -1018,8 +1018,8 @@
     "example": "A new team lead is not assigned 'leadership content' broadly; the system identifies a need to run a difficult feedback conversation and recommends a short scenario, reflection, and live manager practice.",
     "evidence": "Predefine evidence: task performance, transfer, time-to-readiness, manager agreement, recommendation uptake, and course reduction. A key disconfirming signal is: the graph becomes another taxonomy disconnected from actual work performance.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "frontline-performance-diagnostic",
+      "training-harmonization-assistant"
     ]
   },
   {
@@ -1045,7 +1045,7 @@
     "example": "A professional master's program defines a target capability such as 'choose among competing interventions under uncertainty' and traces where learners encounter, practice, and demonstrate it from entry to capstone.",
     "evidence": "Predefine evidence: program-level performance progression, transfer, assessment alignment, faculty agreement, completion, and data usefulness. A key disconfirming signal is: the institution creates a sophisticated map but courses and assessments continue unchanged.",
     "next": [
-      "capability-pipeline",
+      "workforce-capability-map",
       "evidence-to-impact-mapper"
     ]
   },
@@ -1072,8 +1072,8 @@
     "example": "A manufacturing line shows repeated setup errors. The tool compares errors with task steps and finds that one issue is knowledge-based, another is caused by an ambiguous interface, and only the first should trigger practice.",
     "evidence": "Predefine evidence: error rate, rework, training avoided, transfer, supervisor agreement, and false training recommendations. A key disconfirming signal is: the tool labels system problems as learner deficits or optimizes a metric workers cannot fully control.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "andon",
+      "workforce-capability-map"
     ]
   },
   {
@@ -1099,8 +1099,8 @@
     "example": "Several outpatient units share a common patient-intake capability but differ in escalation policy. The tool produces one core module plus unit-specific decision branches rather than separate courses.",
     "evidence": "Predefine evidence: content duplication, update time, policy accuracy, scenario performance, transfer, and local exception rate. A key disconfirming signal is: maintenance decreases but learners are taught a generic workflow that is wrong in important local contexts.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "workforce-capability-map",
+      "lens-canonical-03"
     ]
   },
   {
@@ -1126,8 +1126,8 @@
     "example": "A hospital introduces a redesigned medication-administration interface. The prototype highlights the two steps where the new workflow reverses an old habit and creates short interruption-heavy simulations for those moments.",
     "evidence": "Measure performance on changed decisions in representative scenarios, transfer on shift, error recovery, workload, and whether failures trace to training or system design.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "workforce-capability-map",
+      "lens-canonical-02"
     ]
   },
   {
@@ -1153,8 +1153,8 @@
     "example": "A maintenance organization has updated components and troubleshooting procedures over several years. The detector finds a growing cluster of escalations around one diagnostic step that veteran staff handle informally but newer staff cannot reconstruct.",
     "evidence": "Track representative task performance, escalation patterns, error types, knowledge-transfer gaps, and whether intervention effects persist as the system continues to change.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "lens-canonical-01",
+      "frontline-performance-diagnostic"
     ]
   },
   {
@@ -1180,8 +1180,8 @@
     "example": "A new operations center needs analysts who can recognize when an automated alert is misleading. The prototype converts that need into observable decisions, evidence requirements, escalation actions, and representative test scenarios.",
     "evidence": "Validate candidate requirements with work samples, expert agreement, failure cases, and evidence that the requirement predicts or explains operational performance.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "workforce-capability-map",
+      "training-harmonization-assistant"
     ]
   },
   {
@@ -1207,8 +1207,8 @@
     "example": "A technical workforce must practice fault isolation across many equipment variants. The system generates bounded scenario variations from expert-approved templates while instructors review edge cases and calibration samples.",
     "evidence": "Track learning and transfer, expert-review burden, scenario diversity, feedback reliability, subgroup outcomes, and degradation in fidelity as volume increases.",
     "next": [
-      "capability-pipeline",
-      "evidence-to-impact-mapper"
+      "workflow-practice-lab",
+      "frontline-performance-diagnostic"
     ]
   },
   {

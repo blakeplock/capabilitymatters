@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
 import json
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -49,18 +49,27 @@ def test_paper_build() -> None:
 
 
 def test_agentic_paper_build() -> None:
-    """Keep the unlisted methods paper, PDF, and all three source records together."""
+    """Check the current study downloads and the preserved earlier evidence audit."""
     page = (ROOT / "dist/agentic-le/paper/index.html").read_text()
     parser = PaperParser()
     parser.feed(page)
-    assert "Learning Engineering in Action" in page
+    assert "Exploring the learning engineering flower with agentic simulation" in page
     assert 'content="noindex, nofollow"' in page
     assert {link[1:] for link in parser.links if link.startswith("#")} <= parser.ids
     paths = {urlsplit(link).path for link in parser.links}
-    records = [link for link in parser.links if urlsplit(link).path == "/agentic-le/record/"]
-    paths.update(parse_qs(urlsplit(link).query).get("file", [""])[0] for link in records)
-    assert {"/agentic-le/paper/paper.pdf", "/agentic-le/paper/manuscript.md", "/agentic-le/paper/evidence.json"} <= paths
+    assert {
+        "/agentic-le/paper/flower-team-study.pdf",
+        "/agentic-le/paper/flower-team-study.md",
+        "/agentic-le/paper/flower-team-study.docx",
+        "/agentic-le/dynamic/",
+    } <= paths
     base = ROOT / "dist/agentic-le/paper"
+    study = (ROOT / "src/papers/flower-team-study.md").read_bytes()
+    assert (base / "flower-team-study.md").read_bytes() == study
+    assert (base / "flower-team-study.pdf").read_bytes().startswith(b"%PDF-")
+    assert (base / "flower-team-study.docx").read_bytes().startswith(b"PK")
+
+    # The earlier paper remains packaged with its original, separate audit.
     data = (base / "paper.pdf").read_bytes()
     assert data.startswith(b"%PDF-") and len(data) > 10000
     source = (ROOT / "src/papers/learning-engineering-teams.md").read_bytes()

@@ -72,30 +72,8 @@ const longLabel:Record<Collection,string>={
     <ResourceAbout slot="guidance" resource="prototype-gallery" />
   </SectionHero>
 
-  <div class="container-wide"><FoundationCheck context="prototype" /></div>
-  <section class="intro container-wide">
-    <div>
-      <p><strong>These are project seeds, not prescriptions.</strong> The first 32 began as abstracted themes from prospective-student essays and were deliberately rewritten as non-person-specific design problems. The six canonical LENS cards begin from recurring system problem types. No source essays, names, initials, or student IDs appear here.</p>
-      <p>Each brief describes one small intervention to test, a use case, its design assumptions, and an evaluation plan. Sources support the design rationale; they do not establish that the proposed intervention works.</p>
-      <p><a href="/learning-map/">Use the learning map</a> to choose a question, and open a short guide before exploring a brief. Looking for documented outcomes? Read the <a href="/case-studies/">Case Studies</a>. For standalone labs and projects, visit <a href="/experiments/">Experiments</a>.</p>
-      <p><strong>{workingCount} working prototypes · {ideas.length - workingCount} design briefs awaiting a build.</strong> Filter by “Working prototype” below to try the current exercises. Working means the stated local interaction has been built, critically reviewed, and tested; it does not mean the broader concept is complete or validated.</p>
-    </div>
-    <aside class="loop">
-      <b>Seven steps with refinement throughout</b>
-      <ol>{pipeline.stages.slice(0,7).map(step=><li><details><summary>{step.label}</summary><p>{step.description}</p></details></li>)}</ol>
-      <details><summary>Refine throughout</summary><p>Use evidence to revisit any step. After Evaluate, return to Understand and reconsider the challenge.</p></details>
-    </aside>
-  </section>
-
-  <section class="adventure container-wide" aria-labelledby="adventure-title">
-    <h2 id="adventure-title">Try the whole systems process</h2>
-    <p>The Capability Pipeline connects the seven-step cycle with continuous refinement to five worked examples and a fictional branching simulation. Make decisions, inspect consequences, and revisit earlier steps as the problem changes.</p>
-    <a class="try-prototype" href="/capability-pipeline/index.html#simulation">Try the simulation</a>
-    <a class="try-prototype" href="/capability-pipeline/index.html#cases">Explore the worked examples</a>
-  </section>
-
-  <section class="container-wide" aria-label="Collection key"><details><summary>What do AILE, LXD, LENS and LENS Canonical mean?</summary><dl>{Object.entries(longLabel).map(([short,full]) => <><dt><strong>{short}</strong></dt><dd>{full}{short === "LENS Canonical" ? ": recurring system-problem briefs in this collection; the label does not establish that a prototype is approved or validated." : ": a collection of design problems and candidate responses, not a rating of effectiveness."}</dd></>)}</dl></details></section>
-  <section class="filters-shell">
+  <p class="container-wide"><a href="#browse-prototypes">Browse and filter the collection →</a></p>
+  <section class="filters-shell" id="browse-prototypes">
     <div class="filters container-wide">
       <label><span id="keyword-label">Keyword</span><input aria-labelledby="keyword-label" id="search" type="search" placeholder="Search gaps, prototypes, pedagogy…" /></label>
       <label><span id="collection-label">Concentration / collection</span>
@@ -124,18 +102,18 @@ const longLabel:Record<Collection,string>={
         <div class="meta"><span class:list={["chip",idea.collection?.toLowerCase().replace(" ","-")]}>{idea.collection}</span><span>{longLabel[idea.collection as Collection]}</span></div>
         <h2>{idea.title}</h2>
         <p><a href={`/guides/${guideByBrief[idea.id]}/`}>Read the learning guide →</a></p>
-        <div class="block"><b>The gap</b><p>{idea.gap}</p></div>
-        <div class="block prototype"><b>A first prototype</b><p>{idea.prototype}</p></div>
-        <div class="example"><b>Representative use case</b><p>{idea.example}</p></div>
         {implementation.workingPrototype ? <a class="try-prototype" href={implementation.url}>Try the working prototype →</a> : <p class="brief-status">Design brief · working prototype not yet built</p>}
+        <div class="block"><b>The gap</b><p>{idea.gap}</p></div>
         <details>
           <summary>Open the design brief <span>↓</span></summary>
           <div class="deep">
+            <div class="block prototype"><b>A first prototype</b><p>{idea.prototype}</p></div>
+            <div class="example"><b>Representative use case</b><p>{idea.example}</p></div>
             <section><h3>Why this might support learning</h3><p>{idea.frame}</p></section>
             <section><h3>Questions worth carrying into the build</h3><ul>{idea.questions.map((q)=><li>{q}</li>)}</ul></section>
             <section>
-              <div class="cycle-head"><div><small>LENS iteration cycle</small><h3>One possible first pass</h3></div><em>Refine → Understand</em></div>
-              <ol class="cycle">{cycleFor(idea).map(([name,text],i)=><li><span>{i < 7 ? String(i+1).padStart(2,"0") : "↻"}</span><div><b>{name}</b><p>{text}</p></div></li>)}</ol>
+              <div class="cycle-head"><div><small>LENS iteration cycle</small><h3>One possible first pass</h3></div><em>Evaluate → Understand · 8. Refine throughout</em></div>
+              <ol class="cycle">{cycleFor(idea).map(([name,text],i)=><li><span>{String(i+1).padStart(2,"0")}</span><div><b>{name}</b><p>{text}</p></div></li>)}</ol>
             </section>
             <section class="sources"><h3>Evidence anchors</h3>
               <p class="note">These sources motivate the design logic; they do not establish that this specific prototype will work. That is what the first cycle is for.</p>
@@ -154,6 +132,32 @@ const longLabel:Record<Collection,string>={
     })}
     <p id="none" class="none" hidden>No briefs match those filters.</p>
   </section>
+
+  <details class="container-wide"><summary>About this collection and the capability process</summary>
+  <div class="container-wide"><FoundationCheck context="prototype" /></div>
+  <section class="intro container-wide">
+    <div>
+      <p><strong>These are project seeds, not prescriptions.</strong> The first 32 began as abstracted themes from prospective-student essays and were deliberately rewritten as non-person-specific design problems. The six canonical LENS cards begin from recurring system problem types. No source essays, names, initials, or student IDs appear here.</p>
+      <p>Each brief describes one small intervention to test, a use case, its design assumptions, and an evaluation plan. Sources support the design rationale; they do not establish that the proposed intervention works.</p>
+      <p><a href="/learning-map/">Use the learning map</a> to choose a question, and open a short guide before exploring a brief. Looking for documented outcomes? Read the <a href="/case-studies/">Case Studies</a>. For standalone labs and projects, visit <a href="/experiments/">Experiments</a>.</p>
+      <p><strong>{workingCount} working prototypes · {ideas.length - workingCount} design briefs awaiting a build.</strong> Filter by “Working prototype” below to try the current exercises. Working means the stated local interaction has been built, critically reviewed, and tested; it does not mean the broader concept is complete or validated.</p>
+    </div>
+    <aside class="loop">
+      <b>Seven steps with refinement throughout</b>
+      <ol>{pipeline.stages.slice(0,7).map(step=><li><details><summary>{step.label}</summary><p>{step.description}</p></details></li>)}</ol>
+      <details><summary>8. Refine throughout</summary><p>Use evidence to revisit any step. After Evaluate, return to Understand and reconsider the challenge.</p></details>
+    </aside>
+  </section>
+
+  <section class="adventure container-wide" aria-labelledby="adventure-title">
+    <h2 id="adventure-title">Try the whole systems process</h2>
+    <p>The Capability Pipeline connects the seven-step cycle with continuous refinement to five worked examples and a fictional branching simulation. Make decisions, inspect consequences, and revisit earlier steps as the problem changes.</p>
+    <a class="try-prototype" href="/capability-pipeline/index.html#simulation">Try the simulation</a>
+    <a class="try-prototype" href="/capability-pipeline/index.html#cases">Explore the worked examples</a>
+  </section>
+
+  <section class="container-wide" aria-label="Collection key"><details><summary>What do AILE, LXD, LENS and LENS Canonical mean?</summary><dl>{Object.entries(longLabel).map(([short,full]) => <><dt><strong>{short}</strong></dt><dd>{full}{short === "LENS Canonical" ? ": recurring system-problem briefs in this collection; the label does not establish that a prototype is approved or validated." : ": a collection of design problems and candidate responses, not a rating of effectiveness."}</dd></>)}</dl></details></section>
+  </details>
 
   <section class="endpoint container-wide">
     <details>
@@ -174,7 +178,7 @@ const longLabel:Record<Collection,string>={
   .card{scroll-margin-top:12rem}
   .brief-status{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:.85rem}
   .intro{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:2.5rem;padding-top:2rem;padding-bottom:2rem}.intro p{max-width:48rem}.loop{border-left:3px solid var(--accent);padding-left:1rem;font-family:var(--sans);font-size:.78rem}.loop ol{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem}.loop li{background:var(--tint);border:1px solid var(--border);padding:.15rem .35rem}
-  .filters-shell{position:sticky;top:57px;z-index:8;background:rgba(254,253,248,.96);backdrop-filter:blur(10px);border-block:1px solid var(--border)}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.8rem;align-items:end;padding-top:.75rem;padding-bottom:.75rem}.filters label,.endpoint label{min-width:0;font-family:var(--sans);font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;gap:.25rem}.filters input,.filters select,.endpoint input{width:100%;font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.6rem .65rem;min-width:0}.count{font-family:var(--sans);color:var(--muted);padding:.55rem 0;white-space:nowrap}.count strong{color:var(--ink)}
+  .filters-shell{position:relative;background:rgba(254,253,248,.96);backdrop-filter:blur(10px);border-block:1px solid var(--border)}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.8rem;align-items:end;padding-top:.75rem;padding-bottom:.75rem}.filters label,.endpoint label{min-width:0;font-family:var(--sans);font-size:.72rem;color:var(--muted);display:flex;flex-direction:column;gap:.25rem}.filters input,.filters select,.endpoint input{width:100%;font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.6rem .65rem;min-width:0}.count{font-family:var(--sans);color:var(--muted);padding:.55rem 0;white-space:nowrap}.count strong{color:var(--ink)}
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1.1rem;align-items:start;padding-top:2rem;padding-bottom:3rem}.card{border:1px solid var(--border);border-radius:5px;background:var(--bg);padding:1.15rem}.card:hover{border-color:var(--accent)}.meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-family:var(--sans);font-size:.68rem;color:var(--muted)}.chip{font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .4rem;background:var(--tint-warm);color:var(--accent);border-radius:2px}.chip.lxd{background:#e8f1f4;color:#2c5f6f}.chip.lens{background:#ecefe7;color:#45513a}.chip.lens-canonical{background:#eee9f4;color:#5d4475}.card h2{font-size:1.3rem;margin:.65rem 0 1rem}.block{border-top:1px solid var(--border);padding-top:.75rem;margin-top:.75rem}.block>b,.example>b{font-family:var(--sans);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.block p,.example p{font-size:.92rem;line-height:1.55;margin:.25rem 0 0;max-width:none}.example{margin-top:.9rem;padding:.8rem;background:var(--tint);border-radius:3px}.example>b{color:var(--accent-2)}.try-prototype{display:inline-block;margin-top:.85rem;font-family:var(--sans);font-size:.78rem;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:.5rem .65rem}
   .card>details{border-top:1px solid var(--border);margin-top:1rem;padding-top:.25rem}.card>details>summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--accent);display:flex;justify-content:space-between;padding:.6rem 0 .2rem}.card>details>summary::-webkit-details-marker{display:none}.deep{border-top:1px dashed var(--border);margin-top:.7rem;padding-top:1rem;display:flex;flex-direction:column;gap:1.4rem}.deep h3{font-size:1rem;margin:0 0 .4rem}.deep p,.deep li{font-size:.86rem;line-height:1.55}.deep ul{padding-left:1.15rem}.cycle-head{display:flex;justify-content:space-between;align-items:end;gap:1rem}.cycle-head small{font-family:var(--sans);font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.cycle-head em{font-family:var(--sans);font-size:.68rem;color:var(--muted)}.cycle{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.cycle li{display:grid;grid-template-columns:1.8rem 1fr;gap:.45rem;background:var(--tint);border:1px solid var(--border);padding:.6rem;border-radius:3px}.cycle li>span{font-family:var(--mono);font-size:.7rem;color:var(--accent)}.cycle b{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}.cycle p{font-size:.79rem;margin:.15rem 0 0;max-width:none}.sources{border-top:1px solid var(--border);padding-top:.9rem}.sources .note{color:var(--muted);font-size:.79rem}.sources ol{padding-left:1.1rem}.sources li{margin:.6rem 0}.sources a{font-family:var(--sans);font-weight:650}.sources small{color:var(--muted)}.sources li p{font-size:.77rem;color:var(--muted);margin:.12rem 0 0}.live{border:1px solid var(--border);background:var(--tint);padding:.8rem;border-radius:4px}.live button,.endpoint button{border:1px solid var(--accent);background:var(--accent);color:var(--bg);font-family:var(--sans);font-size:.75rem;font-weight:700;padding:.5rem .65rem;border-radius:3px;cursor:pointer}.live pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:.7rem;font-family:var(--serif);font-size:.82rem}.none{grid-column:1/-1;text-align:center;max-width:none;color:var(--muted);padding:3rem}
   .endpoint{padding-top:0;padding-bottom:2rem}.endpoint>details{border-top:1px solid var(--border);padding-top:1rem}.endpoint summary{font-family:var(--sans);font-weight:700;color:var(--accent);cursor:pointer}.endpoint>details>div{max-width:48rem;padding:1rem 0}.endpoint p{font-size:.88rem}.endpoint button.secondary{background:transparent;color:var(--accent)}
@@ -210,6 +214,15 @@ const longLabel:Record<Collection,string>={
   }
   search.addEventListener('input',updateFilters);select.addEventListener('change',updateFilters);availability.addEventListener('change',updateFilters);
   filter();
+  function revealBrief(){
+    var card=document.getElementById(location.hash.slice(1));
+    if(card && card.classList.contains('card')){
+      var brief=card.querySelector('details');
+      if(brief)brief.open=true;
+    }
+  }
+  revealBrief();
+  window.addEventListener('hashchange',revealBrief);
   var input=document.getElementById('endpoint'),status=document.getElementById('status');input.value=localStorage.getItem('capabilitymatters-live-endpoint')||'';
   document.getElementById('save').addEventListener('click',function(){var v=input.value.trim();try{new URL(v)}catch(e){status.textContent='Invalid URL.';return}localStorage.setItem('capabilitymatters-live-endpoint',v);status.textContent='Saved in this browser.';});
   document.getElementById('clear').addEventListener('click',function(){localStorage.removeItem('capabilitymatters-live-endpoint');input.value='';status.textContent='Cleared.';});

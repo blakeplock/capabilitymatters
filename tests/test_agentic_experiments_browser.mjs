@@ -140,7 +140,7 @@ async function executeAndReplay(page) {
   await build.getByRole('button', {name: 'Open isolated preview', exact: true}).click();
   const frame = build.frameLocator('iframe');
   await frame.getByLabel('Write a fictional review note').fill('Replay interaction checked');
-  await frame.getByRole('button', {name: 'Preview note', exact: true}).click();
+  await frame.getByRole('button', {name: 'Preview note', exact: true}).press('Enter');
   assert.equal(await frame.locator('#result').innerText(), 'Replay interaction checked');
   await page.screenshot({path: resolve(output, 'replay-desktop.png'), fullPage: true});
   await audit(page, 'Replay desktop');
@@ -225,10 +225,13 @@ async function failedWorld(page) {
 /** @param {import('playwright').Page} page @param {object} run @returns {Promise<void>} Export exact bytes, import the journal, and reject a modified prompt. */
 async function portableRecords(page, run) {
   const received = page.waitForEvent('download');
-  await page.locator('#run-export').click();
+  await page.locator('#run-export').press('Enter');
   const download = await received;
   const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.deepEqual(exported, run);
+  const pointerDownload = page.waitForEvent('download');
+  await page.locator('#run-export').click();
+  assert.deepEqual(JSON.parse(await readFile(await (await pointerDownload).path(), 'utf8')), run);
   await page.locator('#run-file').setInputFiles({name: 'run.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(run))});
   await page.getByText('Imported journal verified. Playback uses only this saved record.', {exact: true}).waitFor();
   assert.equal(await page.locator('#replay-position').innerText(), `1 / ${run.events.length}`);

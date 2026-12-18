@@ -14,8 +14,8 @@ catalog, events calendar, community roster) lives at
 
 ## Content organization
 
-The primary menu is Motivation (the homepage), Approach, Start Here, Case Studies,
-Experiments, and Prototypes. Approach opens `/approach/`: the capability definition,
+The primary menu is Home, Approach, Case Studies, Experiments, Prototypes,
+and Learning Map. The working paper is linked from the homepage and Approach. Approach opens `/approach/`: the capability definition,
 pipeline diagram and step explanations. It links to the worked cases and fictional
 simulation as separate resources; their standalone host links back to Approach.
 The School of Education talk and Field Notes are no longer menu entries; their
@@ -331,9 +331,9 @@ definition, pipeline and step explanations. The homepage keeps a brief definitio
 and links to this foundation page. Worked narratives and simulation controls stay
 in their own linked resources.
 Its diagram has seven numbered steps, a direct Evaluate → Understand return, a
-dotted Challenge → Understand entry, and continuous Refine at the center. The
+dotted Challenge → Understand entry, and **8. Refine** at the center throughout. The
 resulting capability acts on the problem through adoption and use. Each case keeps
-seven step questions plus an unnumbered refinement reflection. Original narratives,
+seven step questions plus an **8. Refine** reflection. Original narratives,
 saved replay stage keys and the branching simulation's decision sequence retain
 their provenance and behavior. The case narratives now live separately in
 `public/capability-pipeline/case-narratives.js`; `cases.js` handles interaction.

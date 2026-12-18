@@ -3,7 +3,7 @@
 (function(root){
 'use strict';
 const source = {
-  title: 'The eight-step iteration cycle',
+  title: 'Steps 1–7 and 8. Refine throughout',
   url: 'https://capabilitymatters.org/capability-pipeline/',
   originalArtifact: 'https://claude.ai/artifact/HYeWnSBxg4QqK4FzP9P5Xu',
   limitation: 'The original artifact was supplied by the user and is included in the companion case explorer. This fictional simulation is a separately authored teaching model.'

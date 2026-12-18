@@ -24,8 +24,8 @@ class PrimaryLinks(HTMLParser):
             self.primary = False
 
 def test_primary_navigation() -> None:
-    """Desktop and mobile menus expose Approach immediately after Motivation."""
-    expected = ['/', '/approach/', '/show-your-work/', '/case-studies/', '/experiments/', '/problems-to-prototypes/']
+    """Desktop and mobile menus expose Approach immediately after Home."""
+    expected = ['/', '/approach/', '/case-studies/', '/experiments/', '/problems-to-prototypes/', '/learning-map/']
     for route in ['', 'approach', 'case-studies', 'experiments', 'problems-to-prototypes', 'start-here', 'about']:
         parser = PrimaryLinks()
         parser.feed((ROOT / 'dist' / route / 'index.html').read_text())
@@ -38,7 +38,7 @@ def test_primary_navigation() -> None:
 def test_menu_descriptions() -> None:
     """Descriptions belong to the menu; the original homepage hero stays uncluttered."""
     home = (ROOT / 'dist/index.html').read_text()
-    for text in ['nav-tip-approach', 'nav-tip-case-studies', 'nav-tip-experiments', 'nav-tip-problems-to-prototypes']:
+    for text in ['nav-tip-approach', 'nav-tip-case-studies', 'nav-tip-experiments', 'nav-tip-prototypes', 'nav-tip-learning-map']:
         assert text in home, text
     for text in ['Start here', 'Scroll for why', 'content-guide']:
         assert text not in home, text

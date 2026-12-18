@@ -70,7 +70,7 @@
   "pipeline-cases": {
     "what": "Five worked narratives apply a seven-step capability cycle with continuous refinement across healthcare, government services, aviation, education and autonomous vehicles. Teaching interpretations accompany the source narratives; historical claims have not been independently rechecked here.",
     "how": [
-      "Pick a case and begin in Study mode to inspect the seven numbered steps and the continuing refinement reflection. Use the central Refine prompt to revisit any earlier assumption.",
+      "Pick a case and begin in Study mode to inspect the seven numbered steps and the continuing refinement reflection. Use the central “8. Refine” prompt to revisit any earlier assumption.",
       "Try Find the turn or Predict first before revealing the decision-specific explanation. Compare your reason with the presented evidence.",
       "Compare two cases and use the coupled-loops diagram to identify how a change to work conditions could change learner performance."
     ],
@@ -83,7 +83,7 @@
     ]
   },
   "pipeline-simulation": {
-    "what": "A branching fictional scenario lets you edit a strategy, inspect consequences and compare decisions. Probabilities, effect sizes and outcome ranges are authored teaching assumptions, not estimates of real-world impact. The adventure includes a final refinement decision; use evidence to revisit assumptions throughout.",
+    "what": "A branching fictional scenario lets you edit a strategy, inspect consequences and compare decisions. Probabilities, effect sizes and outcome ranges are authored teaching assumptions, not estimates of real-world impact. Use 8. Refine throughout. The simulation records a final refinement decision so you can compare strategies.",
     "how": [
       "Begin with Play a scenario: read the evidence and decision guidance, choose a strategy and commit it to reveal the outcome.",
       "Use Decisions & branches to compare a revised strategy. Separate consequences of a decision from variation in the assumed future.",

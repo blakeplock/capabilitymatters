@@ -16,11 +16,11 @@ export async function getStaticPaths() {
   const cases = await getCollection("case-studies", (c) => !c.data.draft);
   return cases.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry, related: cases.find((candidate) => candidate.id !== entry.id && candidate.data.partNumber === entry.data.partNumber && candidate.data.outcome !== entry.data.outcome) ?? cases.find((candidate) => candidate.id !== entry.id && candidate.data.partNumber === entry.data.partNumber) },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, related } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const outcomeLabel = d.outcome === "fail" ? "What failed" : d.teachingRole === "capability-design" ? "Capability in practice" : "What worked";
@@ -142,6 +142,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
       </ul>
     </section>
 
+    <section><h2>Continue exploring</h2>{related && <p>Compare this case with <a href={`/case-studies/${related.id}/`}>{related.data.title}</a>.</p>}<p><a href="/learning-map/">Find a related activity on the learning map →</a></p></section>
     <footer class="case-foot">
       <span>Case {d.sourceCase} in <em>Capability Matters: A Casebook</em>.</span>
       <a href={import.meta.env.BASE_URL + "case-studies/"}>← All case studies</a>

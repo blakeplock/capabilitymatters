@@ -23,7 +23,7 @@ const next=guide.next.map(id=>guides.find(g=>g.id===id)).filter(Boolean);
     </div>
     <div class="print-reflection"><h2>Reflect</h2><p>{guide.question}</p><p>Observation → Explanation → Transfer → Next test</p></div>
     <LearningNotes id={guide.id} title={guide.title} question={guide.question} />
-    <section class="continue" aria-labelledby="continue-heading"><h2 id="continue-heading">Choose your next move</h2><p>Return to the process, or examine how evidence could change a design.</p><div>{next.map(g=><a href={`/guides/${g!.id}/`}>{g!.title} →</a>)}</div><a href="/learning-map/">Choose another question on the map</a></section>
+    <section class="continue" aria-labelledby="continue-heading"><h2 id="continue-heading">Choose your next move</h2><p>Explore a related question or choose another route on the map.</p><div>{next.map(g=><a href={`/guides/${g!.id}/`}>{g!.title} →</a>)}</div><a href="/learning-map/">Choose another question on the map</a></section>
   </article>
 </Base>
 <style>
