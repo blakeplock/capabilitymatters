@@ -177,7 +177,7 @@ ExpertTrace uses an operational knowledge corpus to support scenario-based pract
 
 ## 9. The LENS process and community competencies
 
-The team begins with a concern and defines the problem with the people affected. Seven steps keep learner and system requirements connected. An eighth activity, Refine, applies throughout. The questions below describe decisions that can change as evidence arrives.
+The team begins with a concern and defines the problem with the people affected. Seven steps keep learner and system requirements connected. The central practice, **8. Refine**, applies throughout. The questions below describe decisions that can change as evidence arrives.
 
 | Activity | Question for the coupled arrangement |
 | --- | --- |

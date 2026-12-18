@@ -1,7 +1,7 @@
 <!-- Show the capability cycle, continuous refinement and deployment back to the challenge. -->
 <svg class="diagram-svg" viewBox="0 0 800 720" role="group" aria-labelledby="cycle-title cycle-description">
           <title id="cycle-title">The Capability Pipeline: seven steps, continuous refinement</title>
-          <desc id="cycle-description">A challenge enters Step 1, Understand, through a dotted arrow. The numbered cycle continues through 2 Map, 3 Design, 4 Build, 5 Instrument, 6 Experiment and 7 Evaluate, then returns directly to Understand. 8 Refine is at the center and informs every step. The cycle produces a capability. A return arrow labeled Deployment connects Capability back to Challenge.</desc>
+          <desc id="cycle-description">A challenge enters Step 1, Understand, through a dotted arrow. The numbered cycle continues through 2 Map, 3 Design, 4 Build, 5 Instrument, 6 Experiment and 7 Evaluate, then returns directly to Understand. 8. Refine is at the center and informs every step. The cycle produces a capability. A return arrow labeled Deployment connects Capability back to Challenge.</desc>
           <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-muted)"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
           <circle class="cycle-backdrop" cx="400" cy="350" r="165"/>
           <circle class="cycle-guide" cx="400" cy="350" r="205"/>

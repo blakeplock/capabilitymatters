@@ -1,5 +1,5 @@
 ---
-/** Explain capability and the iterative approach before visitors enter worked examples. */
+/** Pair each capability decision with a worked admissions example and its evidence limits. */
 import CapabilityFoundations from '../components/CapabilityFoundations.astro';
 import Base from '../layouts/Base.astro';
 import ResourceAbout from '../components/ResourceAbout.astro';
@@ -8,11 +8,21 @@ import diagram from '../assets/capability-cycle.svg?raw';
 
 const steps = cycle.stages.filter(stage => stage.id !== 'refine');
 const refinement = cycle.stages.find(stage => stage.id === 'refine')!;
+const examples = [
+  ['Replace the reminder', '“My school sent my transcript. Why is it still missing?” Asking the student to resend it assumes we know what went wrong. I would start by checking whether the record reached the right file.', 'Capability statement', 'When the record and the student disagree, a counselor can verify receipt and give a next step in time for the student to act.'],
+  ['Follow the question back to the student', 'Pounce routed questions it could not answer to staff. Their replies went back by text. I would add a check to find out whether the reply resolved the issue.', 'Proposed handoff', 'Student flags a mismatch → counselor checks receipt → student gets guidance → records team confirms the outcome. If the last signal is missing, the counselor follows up.'],
+  ['Give novices a contrast', 'The word “sent” is easy to mistake for “received.” I want a new counselor to notice the difference, so I would give them two records to compare.', 'Practice pair', 'A has a verified match. Confirm receipt. B has a sender’s receipt only. Ask records to verify. The different actions make the distinction visible.'],
+  ['Try a paper card', 'The front says “Sent Friday. No match in portal.” The trainee can close the case or ask records to check. I removed a green check beside “sent” because it suggested the case was complete.', 'Feedback on the back', '“Ask records. A send date cannot establish a match. Tell the student who will check and when to expect an answer.”'],
+  ['Score what the student can use', 'For each practice card I record the choice, the reason, and the next action. A pass requires a decision supported by the record and a usable next step.', 'Scored record', 'T17 passes. The trainee flags the mismatch, requests verification, and promises an update Friday. “Message received” would fail because the student still has no way forward.'],
+  ['Try four unfamiliar records', 'I reserve two verified matches and two unresolved discrepancies for a paper rehearsal. I collect decisions before showing the answers and keep every attempt in the log.', 'Fictional test log', 'T21 and T22 were correctly confirmed. T23 was referred with a return time. T24 was closed on a sender’s receipt. Three passes, one failure.'],
+  ['Decide whether to expand', 'Three of four attempts passed, but only one of two disputes was handled correctly. An overall score of 75% hides the error that can strand a student.', 'Decision', 'Keep the rehearsal supervised. Return to Understand and ask whether the counselor can distinguish a verified match from a receipt on an unfamiliar screen.'],
+  ['Change the design when evidence changes', 'During design I added the contrasting pair. During the build I removed the green check. After T24 I would require a match for the correct term before closure.', 'Next check', 'Keep T24 for practice and save fresh disputes for a later test. Check whether counselors can make the decision unaided and whether students know what to do next.']
+];
 const guide = {
   what: 'A working approach to developing capability: a definition, a seven-step cycle and questions that make each step useful. Refinement continues throughout rather than waiting for a final stage.',
   how: [
     'Start with the capability definition, then follow the pipeline from a challenge through Evaluate and back to Understand. Read the text explanation if the diagram is difficult to view.',
-    'Use each step’s decision cue and question on a problem you know. Follow the worked-case or simulation link when you want to examine an example or test a decision.'
+    'Open the admissions example one step at a time. Predict the next decision, then compare your reasoning with the worked answer. Try the same question in your workplace.'
   ],
   connection: 'Learning engineering connects human flourishing, learning sciences and systems engineering through evidence-informed iteration. In LENS, this means examining what people can do together with the tools, authority and opportunities that enable action. The cycle makes those assumptions and evidence needs explicit; completing its steps alone does not demonstrate learning or impact.',
   links: [{label: 'Capability Matters: reasoning and evidence', href: '/show-your-work/'}, {label: 'Learning Engineering Commons', href: 'https://lecommons.org/'}]
@@ -27,16 +37,17 @@ const guide = {
       <p class="eyebrow">From challenge to capability</p>
       <h1>Approach</h1>
       <ResourceAbout resource="approach" content={guide} />
-      <p class="intro">Bring human flourishing, learning sciences and systems engineering to the same challenge. Understand the work, change the conditions for action, and use evidence to revise decisions. The pipeline offers seven steps with 8. Refine throughout.</p>
+      <p class="intro">Bring human flourishing, learning sciences and systems engineering to the same challenge. Understand the work, change the conditions for action, and use evidence to revise decisions. Follow steps 1–7 and use <strong>8. Refine</strong> throughout.</p>
     </header>
     <nav class="on-page" aria-label="On this page">
-      <a href="#capability-definition">Capability</a><a href="#foundations">Human, science and system</a><a href="#pipeline">The pipeline</a><a href="#steps">Step explanations</a><a href="#try-it">Explore examples</a>
+      <a href="#capability-definition">Capability</a><a href="#foundations">Human, science and system</a><a href="#pipeline">The pipeline</a><a href="#steps">Step explanations</a><a href="#in-action">Worked example</a><a href="#try-it">Explore examples</a>
     </nav>
 
     <section id="capability-definition" aria-labelledby="capability-title">
       <p class="eyebrow">A working definition</p>
       <h2 id="capability-title">What we mean by capability</h2>
       <p class="definition">The capacity of a person, team, or human-system arrangement to accomplish valued work under stated conditions, with usable opportunities to act.</p>
+      <p>In a college admissions office, a counselor may know how to verify a transcript but lack access to the record. The student still needs an answer before the deadline. <a href="#in-action">Follow one question through the cycle.</a></p>
 
       <p>We examine output quality, capability, learning, and impact as distinct claims. Each needs evidence that fits the work, its conditions, and the decision being made. A good output alone does not establish that someone learned, can perform independently, or can act in another setting.</p>
       <p class="muted">William Gray-Roncal &amp; James Diamond · Working definition for community discussion, developed in <a href="/show-your-work/">Capability Matters</a>.</p>
@@ -46,11 +57,11 @@ const guide = {
 
     <section id="pipeline" aria-labelledby="pipeline-title">
       <h2 id="pipeline-title">The capability pipeline</h2>
-      <p>Start with a challenge. Follow Understand → Map → Design → Build → Instrument → Experiment → Evaluate, then return directly to Understand. Refine any step when evidence changes an assumption; the numbered sequence is a guide to decisions, not a rule to delay feedback.</p>
+      <p>Start with a challenge. Follow Understand → Map → Design → Build → Instrument → Experiment → Evaluate, then return directly to Understand. Use <strong>8. Refine</strong> whenever evidence changes an assumption.</p>
       <p class="diagram-hint muted">On a narrow screen, scroll the diagram horizontally. The numbered explanations below provide the same sequence in text.</p>
       <figure>
         <div class="diagram-viewport" tabindex="0" role="region" aria-label="Seven-step capability cycle; scroll horizontally on a narrow screen. A text explanation follows."><Fragment set:html={diagram} /></div>
-        <figcaption>Challenge → cycle → capability → deployment → challenge. Deployment puts the capability to work through adoption and effective use. Results and evidence return us to the challenge; Refine stays at the center throughout.</figcaption>
+        <figcaption>Challenge → cycle → capability → deployment → challenge. Deployment puts the capability to work through adoption and effective use. Use evidence from deployment to reconsider the challenge.</figcaption>
       </figure>
     </section>
 
@@ -62,6 +73,7 @@ const guide = {
           <p><strong>{stage.description}</strong> {stage.why}</p>
           <p><strong>Decision cue:</strong> {stage.decision}</p>
           <p class="question"><strong>Ask:</strong> {stage.question}</p>
+          <a href={'#example-' + stage.label.toLowerCase()}>See {stage.label} at the admissions desk</a>
         </li>)}
       </ol>
       <aside class="refine" aria-labelledby="refinement-title">
@@ -69,9 +81,36 @@ const guide = {
         <p>{refinement.description} {refinement.why}</p>
         <p><strong>Decision cue:</strong> {refinement.decision}</p>
         <p><strong>Ask:</strong> {refinement.question}</p>
+        <a href="#example-refine">See how the practice card changes</a>
       </aside>
     </section>
 
+    <section id="in-action" aria-labelledby="example-title">
+      <p class="eyebrow">Learning Engineering in Action!</p>
+      <h2 id="example-title">The transcript that still says “missing”</h2>
+      <p>At Georgia State University, a texting service called Pounce helped students navigate enrollment. Here is how a learning engineer might prepare a new counselor for a disputed transcript. The training cards, messages, and rehearsal scores are fictional.</p>
+      <div class="admissions">
+        <div>
+          {examples.map(([title, rationale, label, answer], i) => {
+            const stage = [...steps, refinement][i];
+            return <details id={'example-' + stage.label.toLowerCase()} open={i === 0}>
+              <summary><strong>{i === 7 ? '8. Refine throughout' : `${i + 1}. ${stage.label}`}</strong> {title}</summary>
+              <p>{rationale}</p>
+              <p class="answer"><strong>{label}.</strong> {answer}</p>
+            </details>;
+          })}
+        </div>
+        <aside aria-label="Evidence from Georgia State">
+          <h3>What the study found</h3>
+          <p>Among students already committed to Georgia State, the estimated increase in on-time enrollment was <strong>3.3 percentage points</strong>. Researchers found little change among other admits.</p>
+          <p>That finding concerns the outreach program. The counselor exercise needs its own test.</p>
+          <a href="https://doi.org/10.1177/2332858417749220">Read Page and Gehlbach’s study</a>
+          <h3>Try another workplace</h3>
+          <p>A teacher corrects a score. The learner still sees the old grade. What would count as a verified handoff?</p>
+          <details><summary>Compare answers</summary><p>Check that the corrected score and explanation appear in the learner’s view. A saved change on the teacher’s screen proves only that the teacher submitted it.</p></details>
+        </aside>
+      </div>
+    </section>
     <section id="casebook-examples" aria-labelledby="casebook-examples-title">
       <h2 id="casebook-examples-title">The LENS approach across settings</h2>
       <p>These cases show how different kinds of work call for different evidence.</p>
@@ -108,6 +147,25 @@ const guide = {
         <h3>Ask yourself</h3><p id="cycle-step-question"></p>
       </dialog>
   </div>
+  <script>
+    /** Open the linked example when arriving from a step card or a shared link. */
+    function revealExample(): void {
+      const item = document.getElementById(location.hash.slice(1));
+      if (item instanceof HTMLDetailsElement && item.closest('#in-action')) {
+        item.open = true;
+        item.querySelector('summary')?.focus({preventScroll: true});
+        item.scrollIntoView({block: 'start'});
+      }
+    }
+    window.addEventListener('hashchange', revealExample);
+    // A closed example can still be the current URL fragment.
+    document.querySelectorAll<HTMLAnchorElement>('#steps a[href^="#example-"]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.hash === location.hash) revealExample();
+      });
+    });
+    revealExample();
+  </script>
   <script is:inline src="/capability-pipeline/teaching.js?v=experiment-20261019"></script>
   <script is:inline src="/capability-pipeline/cycle-guide.js?v=experiment-20261019"></script>
 </Base>
@@ -133,5 +191,18 @@ const guide = {
   .resources { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
   .resources article { padding: 1.4rem; border: 1px solid var(--border); border-radius: 8px; }
   .resources a { text-decoration: underline; text-underline-offset: .2em; }
+  .admissions { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1.5rem; margin-top:1.4rem; align-items:start; }
+  .admissions details { border-bottom:1px solid var(--border); scroll-margin-top:7rem; }
+  .admissions summary { cursor:pointer; padding:1rem .25rem; font: 600 1rem/1.55 var(--sans); }
+  .admissions summary strong { color:var(--accent); margin-inline-end:.6rem; }
+  .admissions summary:focus-visible { outline:3px solid var(--accent-2); outline-offset:2px; }
+  .admissions p { font-size:1rem; margin:0 0 1rem; }
+  .admissions .answer { border-left:4px solid var(--accent-2); padding:.9rem 1rem; background:var(--tint); }
+  .admissions aside { padding:1.35rem; background:var(--tint); border-top:4px solid var(--accent); }
+  .admissions h3 { margin:0 0 .6rem; }
+  .admissions a + h3 { margin-top:1.7rem; }
+  .admissions a, .steps a, .refine a { text-decoration:underline; text-underline-offset:.2em; }
+  .approach #steps .refine a { color:inherit; }
+  @media (max-width: 800px) { .admissions { grid-template-columns:minmax(0,1fr); } }
   @media (max-width: 600px) { .resources, .steps { grid-template-columns: minmax(0,1fr); } figure { padding: .5rem; } }
 </style>

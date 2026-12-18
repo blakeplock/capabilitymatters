@@ -97,12 +97,22 @@ async function checkApproachNavigation(page){
     const violations=navAudit.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}));
     checks.push({name:`Full Approach page ${width}px`,violations});assert.deepEqual(violations,[]);
     assert.equal(await page.locator('.steps > li').count(),7);
+    const example = page.locator('#in-action .admissions > div > details');
+    assert.equal(await example.count(),8);
+    for (const link of await page.locator('#steps a[href^="#example-"]').all()) {
+      const target = await link.getAttribute('href');
+      await link.press('Enter');
+      await page.waitForFunction(id => document.activeElement === document.querySelector(id+' > summary'),target,{timeout:3000});
+      await page.locator(target+'[open] .answer').waitFor({state:'visible',timeout:3000});
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Expanded examples fit the viewport');
+    const expanded = await new AxeBuilder({page}).include('#in-action').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    assert.deepEqual(expanded.violations.map(v=>v.id),[]);
     assert(await page.getByRole('heading',{name:'What we mean by capability',exact:true}).isVisible());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Approach reflows');
     if(width<900)await page.locator('.mobile-nav > summary').press('Enter');
     await page.screenshot({path:output+`/approach-page-${width}.png`,fullPage:true});
-    if(width<900)await page.locator('.mobile-nav > summary').press('Enter');
-    await primary.locator('a[href="/show-your-work/"]').press('Enter');
+    await page.locator('#capability-definition a[href="/show-your-work/"]').press('Enter');
     await page.waitForURL('**/show-your-work/');
   }
   await page.setViewportSize({width:1440,height:1000});
@@ -119,11 +129,11 @@ async function checkWorkedCases(page){
   for(const name of names){
     await page.locator('.case-card').filter({has:page.getByRole('heading',{name,exact:true})}).press('Enter');
     await page.locator('[data-mode="study"]').press('Enter');
-    assert.deepEqual(await page.locator('#stepper .idx').allTextContents(),['01','02','03','04','05','06','07','↻']);
+    assert.deepEqual(await page.locator('#stepper .idx').allTextContents(),['01','02','03','04','05','06','07','08']);
     const row=page.locator('#stepper .step-row').last();await row.press('Enter');
     assert(await page.locator('#stepper .step-detail').last().isVisible(),name+' refinement is keyboard accessible');
     await page.locator('[data-mode="find"]').press('Enter');
-    assert.equal(await page.locator('.find-picker button').last().innerText(),'Refine');
+    assert.equal(await page.locator('.find-picker button').last().innerText(),'8. Refine');
     await page.locator('.find-picker button').first().press('Enter');
     assert(await page.locator('.find-picker .result').isVisible(),name+' find feedback');
     await page.locator('[data-mode="predict"]').press('Enter');
@@ -135,6 +145,13 @@ async function checkWorkedCases(page){
   await page.getByRole('link',{name:'Try the branching simulation',exact:true}).press('Enter');
   await page.waitForURL('**/capability-pipeline/index.html#simulation');
   assert.equal(await page.locator('#sim-tab').getAttribute('aria-selected'),'true');
+  await page.goto(origin+'/capability-pipeline/simulation.html');
+  await page.locator('button[data-view="explore"]').press('Enter');
+  await page.locator('[data-cycle="6"]').press('Enter');
+  await page.getByRole('button',{name:'Return to Understand',exact:true}).press('Enter');
+  assert.equal(await page.locator('[data-cycle="0"]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-cycle="7"]').press('Enter');
+  assert.match(await page.locator('#main .panel .eyebrow').first().innerText(),/8\. refine throughout/i);
 }
 try{
   browser=await chromium.launch({executablePath:process.env.CHROME_BINARY||undefined,headless:true});

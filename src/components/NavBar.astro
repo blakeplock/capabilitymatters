@@ -19,15 +19,16 @@ const { active, preferences = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
 const items: { href: string; label: string; slug: string; description?: string }[] = [
-  { href: base,                          label: "Motivation",  slug: "motivation", description: "Why human capability belongs in system design." },
+  { href: base,                          label: "Home",  slug: "motivation", description: "Why human capability belongs in system design." },
   { href: base + "approach/", label: "Approach", slug: "approach", description: "Seven steps for developing capability, with refinement throughout and evidence returning to the challenge." },
-  { href: base + "show-your-work/", label: "Working Paper", slug: "show-your-work", description: "The community working paper on capability, evidence and human flourishing." },
   { href: base + "case-studies/",        label: "Case Studies", slug: "case-studies", description: "Documented examples of what worked, what failed, and what the evidence supports." },
   { href: base + "experiments/",         label: "Experiments", slug: "experiments", description: "Interactive teaching labs, research projects, and creative demonstrations." },
   { href: base + "problems-to-prototypes/", label: "Prototypes", slug: "prototypes", description: "Capability gaps, design briefs, working tools, and plans to test their impact." },
+  { href: base + "learning-map/", label: "Learning Map", slug: "learning-map", description: "Choose a starting point and explore guided pathways." },
 ];
 
-const activeLabel = items.find((it) => it.slug === active)?.label ?? "Menu";
+const current = active === "start-here" ? "learning-map" : active;
+const activeLabel = items.find((it) => it.slug === current)?.label ?? "Menu";
 ---
 
 <header class="site-nav">
@@ -44,8 +45,8 @@ const activeLabel = items.find((it) => it.slug === active)?.label ?? "Menu";
             <a
               href={it.href}
               aria-describedby={it.description ? "nav-tip-" + it.slug : undefined}
-              class:list={[{ active: it.slug === active }]}
-              aria-current={it.slug === active ? "page" : undefined}
+              class:list={[{ active: it.slug === current }]}
+              aria-current={it.slug === current ? "page" : undefined}
             >
               {it.label}
             </a>
@@ -69,8 +70,8 @@ const activeLabel = items.find((it) => it.slug === active)?.label ?? "Menu";
             <li>
               <a
                 href={it.href}
-                class:list={[{ active: it.slug === active }]}
-              aria-current={it.slug === active ? "page" : undefined}
+                class:list={[{ active: it.slug === current }]}
+              aria-current={it.slug === current ? "page" : undefined}
               >
                 {it.label}
                 {it.description && <span class="mobile-description">{it.description}</span>}

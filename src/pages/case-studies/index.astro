@@ -52,6 +52,7 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
         Drawn from <em>Capability Matters: A Casebook</em>. Download the revised
         reading edition below.
       </p>
+      <nav aria-label="Browse case domains"><strong>Browse by domain</strong> {grouped.map(([num, part]) => <a href={`#domain-${num}`}>{part.name}</a>)}</nav><p class="grounding"><a href={CASEBOOK_PDF_URL}>Download the casebook (PDF)</a></p>
       <p class="grounding"><a href="#why-lens-uses-a-casebook">Read the memo: Why LENS uses a casebook</a>.</p>
       <p class="grounding">To try a teaching simulation, visit <a href={base + "experiments/"}>Experiments</a>.
         To develop and test an intervention, explore <a href={base + "problems-to-prototypes/"}>Prototypes</a>.</p>
@@ -61,10 +62,10 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
 
   <aside class="container" aria-label="Learning orientation"><p><a href="/learning-map/">Find your path through the site</a>. For a first reading, compare two cases from one domain: what did people need to do, how did the system support or constrain them, and what evidence supports your explanation?</p></aside>
   <div class="container">
-    <FoundationCheck context="case" />
+    <details><summary>Questions to carry into a case</summary><FoundationCheck context="case" /></details>
     <p><strong>How to read the cards:</strong> “What failed” and “What worked” describe the reported outcome in the case, not a judgment of the people involved. Paired cases invite comparison; they do not establish that one factor caused an outcome. Competency tags identify the LENS practices exercised, while topic domains identify the setting. Open a case to examine its sources and limits.</p>
     {grouped.map(([num, part]) => (
-      <section class="part">
+      <section class="part" id={`domain-${num}`}>
         <h2>
           <span class="pnum">{num}</span>
           {part.name}
@@ -118,7 +119,7 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
       <p>The casebook puts the argument of <a href={base + "show-your-work/"}>Capability Matters</a> into practice. What people can accomplish depends on what they know and can do, and on what the system makes possible. The cases ask where a gap came from, what could change it, and what evidence would justify acting. Ask who benefits, who carries the burden, and who has the authority to act or contest a decision.</p>
       <p><a href={base + "case-studies/i-pass-handoff-bundle/"}>I-PASS</a> shows how resident practice, faculty feedback, and a structured handoff work together. In the <a href={base + "case-studies/inl-turbine-control-upgrade/"}>INL turbine-control case</a>, operators used a simulator to expose interface problems before formal validation. Failure cases let readers design and test a response to a documented gap while keeping the proposed response distinct from what happened.</p>
       <p><a href={base + "case-studies/rwanda-rapidsms/"}>Rwanda RapidSMS</a> shows why sending a referral and completing it require different evidence. The <a href={base + "case-studies/latin-american-learning-analytics/"}>Latin American Learning Analytics project</a> shows how local inquiry shaped advising tools and pilots. <a href={base + "case-studies/navy-surface-warfare-readiness-reform/"}>Navy Surface Warfare Readiness Reform</a> asks how to tell whether assessed skills persist and transfer to supervised work at sea.</p>
-      <p>The <a href={base + "approach/"}>LENS approach</a> moves from Understand through Map, Design, Build, Instrument, Experiment, and Evaluate, then returns to Understand. Refine throughout. Pick a case, define the work, map what people and systems must provide, and specify a result that would make you revise the design.</p>
+      <p>The <a href={base + "approach/"}>LENS approach</a> moves from Understand through Map, Design, Build, Instrument, Experiment, and Evaluate, then returns to Understand. Use <strong>8. Refine</strong> throughout. Pick a case, define the work, map what people and systems must provide, and specify a result that would make you revise the design.</p>
     </section>
 
     <aside class="casebook-download">
@@ -166,6 +167,8 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
   }
   .grounding strong { color: var(--accent-2); font-weight: 600; }
 
+  .hero nav a { color: #ffffff; text-decoration: underline; }
+  .hero nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; }
   .part { margin: 2.6rem 0; }
   .part h2 {
     display: flex;

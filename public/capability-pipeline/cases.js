@@ -147,7 +147,7 @@
           if (i === c.branchIndex) cls = 'chosen-correct';
           else if (i === st.guessed) cls = 'chosen-incorrect';
         }
-        html += '<button type="button" data-i="'+i+'" class="'+cls+'"'+(st.guessed !== null ? ' disabled' : '')+'>'+(i < 7 ? (i+1)+'. ' : '')+m.label+'</button>';
+        html += '<button type="button" data-i="'+i+'" class="'+cls+'"'+(st.guessed !== null ? ' disabled' : '')+'>'+(i+1)+'. '+m.label+'</button>';
       });
       html += '</div>';
       if (st.guessed !== null) {
@@ -180,7 +180,7 @@
         }
       }
       row.innerHTML =
-        '<span class="idx">'+(i < 7 ? '0'+(i+1) : '↻')+'</span>' +
+        '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>' +
         '<span class="body"><h4>'+meta.label+badge+'</h4><p class="summary">'+meta.blurb+'</p></span>' +
         '<span class="chev">+</span>';
 
@@ -218,7 +218,7 @@
         var row = document.createElement('div');
         row.className = 'step-row';
         row.innerHTML =
-          '<span class="idx">'+(i < 7 ? '0'+(i+1) : '↻')+'</span>' +
+          '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>' +
           '<span class="body"><h4>'+meta.label+'</h4><p class="summary">'+meta.blurb+'</p></span>' +
           '<span class="chev">+</span>';
         var detail = document.createElement('div');
@@ -240,7 +240,7 @@
         var prow = document.createElement('div');
         prow.className = 'step-row branch-row';
         prow.innerHTML =
-          '<span class="idx">'+(i < 7 ? '0'+(i+1) : '↻')+'</span>' +
+          '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>' +
           '<span class="body"><h4>'+meta.label+'<span class="fork-badge">turns here</span></h4><p class="summary">'+meta.blurb+'</p></span>' +
           '<span class="chev">+</span>';
         var pdetail = document.createElement('div');
@@ -298,7 +298,7 @@
         var lrow = document.createElement('div');
         lrow.className = 'step-row' + (st.revealed ? '' : ' locked');
         lrow.innerHTML =
-          '<span class="idx">'+(i < 7 ? '0'+(i+1) : '↻')+'</span>' +
+          '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>' +
           '<span class="body"><h4>'+meta.label+'</h4><p class="summary">'+(st.revealed ? meta.blurb : 'Locked until you reveal what happened above.')+'</p></span>' +
           '<span class="chev">'+(st.revealed ? '+' : '<span class="lock-icon">locked</span>')+'</span>';
         if (st.revealed) {

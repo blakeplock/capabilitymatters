@@ -141,6 +141,7 @@ try {
   if (process.env.PROTOTYPE_SCREENSHOTS) await page.screenshot({ path: join(process.env.PROTOTYPE_SCREENSHOTS, 'evidence-desktop.png') });
 
   await page.goto(`${origin}/problems-to-prototypes/`);
+  await page.getByText('About this collection and the capability process', {exact: true}).click();
   await page.getByRole('link', { name: 'Try the simulation' }).click();
   assert.equal(await page.locator('#sim-tab').getAttribute('aria-selected'), 'true');
   assert(await page.locator('#simulation').isVisible());

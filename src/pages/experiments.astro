@@ -6,6 +6,7 @@ import ResourceAbout from "../components/ResourceAbout.astro";
 import FoundationCheck from "../components/FoundationCheck.astro";
 import Base from "../layouts/Base.astro";
 import SectionHero from "../components/SectionHero.astro";
+import guides from "../data/learning-guides.json";
 
 interface Experiment {
   guide: string;
@@ -18,6 +19,7 @@ interface Experiment {
   // Short label for the domain, shown under the title (e.g. "calibratedjudgment.org").
   host: string;
   // Optional companion resource for trying the creative process yourself.
+  audience: string;
   jobAid?: { url: string; label: string };
 }
 
@@ -37,6 +39,7 @@ const experiments: Experiment[] = [
   {
     title: "Agentic AI Lab",
     guide: "agentic-ai-lab",
+    audience: "Teams designing learning tools",
     group: "labs",
     format: "Flower team experiments and case replays",
     url: "/agentic-le/",
@@ -47,6 +50,7 @@ const experiments: Experiment[] = [
   {
     title: "Andon Operations Lab",
     guide: "andon",
+    audience: "Operations teams and learners",
     group: "labs",
     format: "Manager simulation",
     url: "/andon/",
@@ -57,16 +61,18 @@ const experiments: Experiment[] = [
   {
     title: "The Capability Pipeline",
     guide: "capability-pipeline",
+    audience: "Designers and teams",
     group: "labs",
     format: "Teaching simulation",
     url: "https://capabilitymatters.org/capability-pipeline/index.html#simulation",
     host: "capabilitymatters.org/capability-pipeline",
     description:
-      "Explore seven numbered steps, with continuous refinement, through five worked examples; a companion branching simulation preserves its original refinement phase. Make decisions, inspect consequences, revise your strategy, and compare branches; the fictional scenarios use explicit teaching assumptions.",
+      "Explore steps 1–7 in five worked examples. Use 8. Refine throughout to revisit earlier decisions. Try different strategies in the branching simulation and compare the consequences. The fictional scenarios use explicit teaching assumptions.",
   },
   {
     title: "Rainbow Bug Dash",
     guide: "rainbow-bug",
+    audience: "Learners and families",
     group: "creative",
     format: "Browser game",
     url: "/rainbow-bug/",
@@ -81,6 +87,7 @@ const experiments: Experiment[] = [
   {
     title: "MicroGPT for AI leaders",
     guide: "microgpt",
+    audience: "AI leaders and practitioners",
     group: "labs",
     format: "Interactive lab",
     url: "https://capabilitymatters.org/microgpt/",
@@ -91,6 +98,7 @@ const experiments: Experiment[] = [
   {
     title: "LLM101",
     guide: "llm101",
+    audience: "Learners exploring AI",
     group: "labs",
     format: "Guided explainer",
     url: "https://capabilitymatters.org/llm101/",
@@ -101,6 +109,7 @@ const experiments: Experiment[] = [
   {
     title: "Calibrated Judgment",
     guide: "calibrated-judgment",
+    audience: "Educators and assessors",
     group: "research",
     format: "Assessment prototype",
     url: "https://calibratedjudgment.org/",
@@ -111,6 +120,7 @@ const experiments: Experiment[] = [
   {
     title: "ExpertTrace",
     guide: "experttrace",
+    audience: "Mentors and technical learners",
     group: "research",
     format: "Mentoring prototype",
     url: "https://experttrace.org",
@@ -121,6 +131,7 @@ const experiments: Experiment[] = [
   {
     title: "NeuroTrailblazers",
     guide: "neurotrailblazers",
+    audience: "Connectomics learners and mentors",
     group: "research",
     format: "Training and mentorship",
     url: "https://neurotrailblazers.org",
@@ -131,6 +142,7 @@ const experiments: Experiment[] = [
   {
     title: "POP",
     guide: "pop",
+    audience: "Learners and makers",
     group: "creative",
     format: "Physics sandbox",
     url: "https://wrgr.github.io/pop",
@@ -157,13 +169,14 @@ const groups = [
     <ResourceAbout slot="guidance" resource="experiments" />
   </SectionHero>
 
+  <nav class="container" aria-label="Browse experiments"><a href="#labs">Learning labs</a> · <a href="#research">Research and practice projects</a> · <a href="#creative">Creative demonstrations</a></nav>
   <div class="container directory-intro">
-    <FoundationCheck context="experiment" />
+    <details><summary>Questions to carry into an experiment</summary><FoundationCheck context="experiment" /></details>
     <p>For a capability gap, design brief, and evaluation plan, visit <a href="/problems-to-prototypes/">Prototypes</a>.
       For documented examples and their sources, read the <a href="/case-studies/">Case Studies</a>.</p>
     <details><summary>What do the experiment categories mean?</summary><dl>{groups.map(group => <><dt><strong>{group.title}</strong></dt><dd>{group.description}</dd></>)}</dl><p>A teaching lab offers guided practice; a research or practice project explores an approach; a creative demonstration illustrates a possibility. None of these labels is a claim of validated effectiveness.</p></details>
     <p><a href="/learning-map/">Find your path on the learning map</a> · Each project has a short guide to help you prepare, explore, and reflect.</p>
-    <nav aria-label="Experiment categories">{groups.map((group) => <a href={"#" + group.id}>{group.title}</a>)}</nav>
+
   </div>
 
   <div class="section-grid container">
@@ -176,6 +189,7 @@ const groups = [
         <article class="card">
           <div class="card-meta">
             <span class="format-chip">{exp.format}</span>
+            <span>For {exp.audience.toLowerCase()} · Guided activity {guides.find(guide => guide.id === exp.guide)?.time}</span>
           </div>
           <h3 class="card-title">
             <a href={exp.url} target={exp.url.startsWith("https://capabilitymatters.org") || exp.url.startsWith("/") ? undefined : "_blank"} rel="noopener">{exp.title}</a>
