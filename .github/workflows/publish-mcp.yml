@@ -40,9 +40,9 @@ jobs:
             echo "Already released v$version with identical contents."
             exit 0
           fi
-          gh release create "mcp-v$version" capability-matters.mcpb server.json \
+          gh release create "mcp-v$version" capability-matters.mcpb server.json graph.jsonld agent-guide.pdf \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Capability Matters MCP $version" \
-            --notes "Read-only offline access to public Capability Matters resources. [Installation and examples](https://github.com/wrgr/capabilitymatters/tree/$GITHUB_SHA/mcp)"
+            --notes "Read-only offline access to public Capability Matters resources and their knowledge graph. [Two-page walkthrough](https://capabilitymatters.org/agents/) [Installation and examples](https://github.com/wrgr/capabilitymatters/tree/$GITHUB_SHA/mcp)"
   register:
     needs: release
     runs-on: ubuntu-latest

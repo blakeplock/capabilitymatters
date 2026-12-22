@@ -1,0 +1,120 @@
+---
+/** Show how agents use the public collection and where its evidence and access boundaries lie. */
+import Base from '../layouts/Base.astro';
+import ResourceAbout from '../components/ResourceAbout.astro';
+
+const degree = 'https://education.jhu.edu/masters-programs/master-of-education-in-learning-design-and-technology/';
+const lens = degree + 'learning-engineering-next-generation-systems-concentration/';
+const install = 'https://github.com/wrgr/capabilitymatters/tree/main/mcp';
+const registry = 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.wrgr%2Fcapability-matters/versions/latest';
+const bundle = 'https://github.com/wrgr/capabilitymatters/releases/latest/download/capability-matters.mcpb';
+const toyota = '/case-studies/toyota-production-system-andon-cord/';
+---
+<Base title="How agents use Capability Matters" description="Follow an AI agent from a workplace question to a source-backed test plan, then explore the public content, knowledge graph and privacy boundaries.">
+  <article class="agent-guide">
+    <section class="sheet">
+      <div class="folio"><a href="/">Capability Matters</a><span>Agent guide &nbsp; / &nbsp; 01</span></div>
+      <h1>How agents use Capability Matters</h1>
+      <ResourceAbout resource="agent-guide" content={{
+        what: 'A two-page guide to using an AI agent to investigate a work problem and propose a test. The Andon example connects a case, its sources and a practice activity.',
+        how: ['Try the quoted prompt with an agent connected to Capability Matters. Open the Toyota case to compare the answer with the source record.', 'Follow the knowledge graph to the practice guide, then use the second page to check what the agent can access and where its evidence ends.'],
+        connection: 'LENS connects human judgment to the conditions under which people work. Learning engineering makes a proposed change testable by naming a task, an observable response and a reason to revise the design.',
+      }} />
+      <div class="walk"><a class="download-guide" href="/agents/agent-guide.pdf" download>Download the two-page PDF</a><a href="#what-we-share">Jump to what we share ↓</a><a href={install}>MCP setup guide</a></div>
+      <p class="intro">A team lead wants to know whether a new reporting system is helping. An AI agent can find a comparable case, trace the evidence and draft a small test for the team to review.</p>
+      <aside class="request">
+        <strong>Try this prompt</strong>
+        <blockquote>“Our team flagged twice as many problems this month. Are we spotting more issues or seeing repeats? Use Capability Matters to find a case, cite sources and suggest one test.”</blockquote>
+      </aside>
+      <ol class="steps">
+        <li>
+          <h2>Find a comparable case</h2>
+          <p>The agent uses <code>search</code> to find the <a href={toyota}>Toyota Andon case</a>. Workers could signal a problem during production. Its value depended on who answered and what they could do.</p>
+        </li>
+        <li>
+          <h2>Check what the evidence supports</h2>
+          <p>With <code>fetch</code>, the agent reads the full case. <a href="https://www.lean.org/downloads/35.pdf">John Shook</a> describes prompt help. Some workers interviewed by <a href="https://faculty.marshall.usc.edu/Paul-Adler/research/NUMMI%28ROB%29-1.pdf">Paul Adler</a> reported pressure to avoid calling. The agent cites both accounts and explains why the number of calls alone cannot settle the question.</p>
+        </li>
+        <li>
+          <h2>Follow the connections</h2>
+          <p>The <code>connections</code> tool follows links in the knowledge graph from the case to its sources, the <a href="/andon/">Andon Operations Lab</a> and its <a href="/guides/andon/">learning guide</a>. The team can rehearse a response in the lab. The simulation cannot establish what happened at work.</p>
+        </li>
+      </ol>
+      <section class="takeaway">
+        <h2>What the agent hands back</h2>
+        <p>A short brief with citations and a proposed check. Sample ten recent alerts and ten from the prior month. Compare time to first help and count repeat problems. Ask staff which problems went unreported. The team decides what to change.</p>
+      </section>
+      <p class="start"><strong>To try it yourself,</strong> <a href={install}>connect the MCP server</a> to your agent and paste the prompt above. Without an agent, open the case and follow the same steps in your browser.</p>
+      <div class="foot"><a href={toyota}>Read the case and source notes</a><a href={registry}>MCP Registry record</a><a href={bundle}>Download MCP bundle</a></div>
+    </section>
+    <section class="sheet">
+      <div class="folio"><a href="/">Capability Matters</a><span>What we share &nbsp; / &nbsp; 02</span></div>
+      <h2 class="headline" id="what-we-share">What we share with agents</h2>
+      <p class="intro">Agents can read the public collection online or use a downloadable copy through the <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol (MCP)</a>. Both routes preserve links to the original pages so readers can check the work.</p>
+      <dl>
+        <div><dt>Public documents</dt><dd>Case studies, learning guides, experiments, design briefs, prototypes and readings. The <a href="/agents/catalog.json">catalog</a> gives each page a title, summary, category and source URL. <a href="/llms.txt">The reading index</a> links to Markdown copies.</dd></div>
+        <div><dt>Knowledge graph</dt><dd>The <a href="/agents/graph.jsonld">JSON-LD graph</a> shows which guide follows another, which cases exercise a competency and which sources a case cites. A source that inspired a design has a different label from a case citation. Neither establishes that a prototype works.</dd></div>
+        <div><dt>Evidence and limits</dt><dd>Cases carry competing explanations, disclosures and limits where the authors provide them. A citation points to the source. The offline bundle does not include a copy of each external paper.</dd></div>
+        <div><dt>Access and privacy</dt><dd>The server reads its bundled documents. It cannot access your saved reflections, open local files on request, run a lab or send a prompt to another service. Your agent provider handles what you enter in its chat.</dd></div>
+        <div><dt>Updates</dt><dd>When the published collection changes, a tested <a href="https://github.com/wrgr/capabilitymatters/releases/latest">MCP release</a> follows the site deployment. An installed copy stays at its current version until you update it. Unlisted pages and private course materials stay out of the export.</dd></div>
+      </dl>
+      <section class="takeaway program">
+        <h2>Study learning engineering at Johns Hopkins</h2>
+        <p>The Johns Hopkins School of Education offers the <a href={degree}>Master of Education in Learning Design and Technology</a>. Its <a href={lens}>Learning Engineering for Next-Generation Systems (LENS) concentration</a> explores how people and systems perform together.</p>
+      </section>
+      <div class="foot"><a href="/agents/">capabilitymatters.org/agents/</a><a href={install}>MCP installation guide</a></div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .agent-guide {max-width:52rem; margin:auto; padding:2rem clamp(1rem,4vw,2.5rem) 4rem; color:var(--ink); line-height:1.5}
+  .sheet {padding:1.5rem 0}
+  .folio,.foot {display:flex; justify-content:space-between; gap:.8rem; flex-wrap:wrap; font:600 .87rem/1.4 var(--sans); color:var(--accent-2)}
+  .folio {padding-bottom:.75rem; border-bottom:2px solid currentColor; letter-spacing:.09em; text-transform:uppercase}
+  .foot {margin-top:1.75rem; padding-top:.75rem; border-top:1px solid var(--border)}
+  .agent-guide a {color:var(--accent-2); text-decoration:underline; text-underline-offset:.14em}
+  .folio a {text-decoration:none; border:0}
+  .agent-guide h1,.agent-guide .headline {font:600 clamp(2rem,4vw,3rem)/1.09 var(--serif); letter-spacing:-.03em; margin:1.25rem 0 .9rem}
+  .agent-guide h2 {font:650 1.27rem/1.2 var(--serif); margin:0 0 .3rem}
+  .agent-guide p,.agent-guide blockquote {margin:0; max-width:none}
+  .agent-guide .intro {font-size:1.21rem; line-height:1.4; margin:1rem 0 1.4rem}
+  .request,.takeaway {padding:1.1rem 1.3rem; background:var(--tint-warm); border-left:4px solid var(--accent)}
+  .request strong {display:block; font:700 .76rem/1.4 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.4rem}
+  .request blockquote {font:italic 1.12rem/1.45 var(--serif); border:none; padding:0}
+  .steps {list-style:none; padding:0; counter-reset:step; margin:1.7rem 0}
+  .steps li {position:relative; padding-left:2.75rem; margin:1.3rem 0; counter-increment:step}
+  .steps li::before {content:counter(step,decimal-leading-zero); position:absolute; left:0; color:var(--accent-2); font:600 1.15rem/1.25 var(--sans)}
+  .steps code {font-size:.89em}
+  .takeaway {background:var(--tint); border-color:var(--accent-2)}
+  .agent-guide dl {margin:1.5rem 0}
+  .agent-guide dl div {display:grid; grid-template-columns:9.7rem 1fr; gap:.8rem; padding:1rem 0; border-top:1px solid var(--border)}
+  .agent-guide dt {font:650 1rem/1.4 var(--sans); color:var(--accent-2)}
+  .agent-guide dd {margin:0}
+  .agent-guide .start {margin-top:1.2rem; font-size:.96em}
+  .walk {display:flex; align-items:center; flex-wrap:wrap; gap:1rem; font:650 .95rem/1.45 var(--sans); margin:1.2rem 0}
+  .agent-guide .download-guide {display:inline-block; padding:.75rem 1.15rem; background:#145653; color:white; border-radius:4px; text-decoration:none}
+  .agent-guide .download-guide:hover {text-decoration:underline}
+  @media(max-width:38rem){.agent-guide dl div{grid-template-columns:1fr;gap:.35rem}}
+  @media print {
+    @page {size:letter; margin:0}
+    :global(body:has(.agent-guide)) {margin:0!important; padding:0!important; background:white!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+    :global(body:has(.agent-guide) > :not(main)),.walk,.agent-guide :global(.resource-about) {display:none!important}
+    :global(main:has(.agent-guide)) {margin:0!important; padding:0!important; max-width:none}
+    .agent-guide {max-width:none; font-size:11.5pt; line-height:1.38; padding:0; --accent-2:#145653; --tint:#e9f3f0; --accent:#815013; --tint-warm:#faf2e3; --border:#bccac4}
+    .sheet {box-sizing:border-box; display:flex; flex-direction:column; height:11in; padding:.57in .67in .48in; break-after:page}
+    .sheet:last-of-type {break-after:auto}
+    .agent-guide h1,.agent-guide .headline {font-size:26pt; margin:18pt 0 0}
+    .agent-guide .intro {font-size:13pt; margin:10pt 0 16pt}
+    .request,.takeaway {padding:12pt 14pt}
+    .request blockquote {font-size:12pt}
+    .agent-guide h2 {font-size:14pt}
+    .steps {margin:5pt 0}
+    .steps li {margin:13pt 0; padding-left:28pt}
+    .agent-guide dl {margin:0 0 10pt}
+    .agent-guide dl div {grid-template-columns:108pt 1fr; padding:12pt 0}
+    .agent-guide dt {font-size:10.5pt}
+    .foot,.folio {font-size:9pt}
+    .foot {margin-top:auto}
+  }
+</style>

@@ -11,6 +11,8 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 const root = process.argv[2] || '.mcp-build';
 const catalog = JSON.parse(readFileSync('dist/agents/catalog.json', 'utf8'));
+const graph = JSON.parse(readFileSync('dist/agents/graph.jsonld', 'utf8'));
+const graphUri = 'https://capabilitymatters.org/agents/graph.jsonld';
 const discovery = readFileSync('dist/llms.txt', 'utf8');
 
 test('canonical public pages have discoverable, citable Markdown', () => {
@@ -47,10 +49,32 @@ test('installed MCP bundle advertises verified read-only tools and serves only p
   t.after(() => client.close());
   assert.equal(client.getServerVersion().version, registry.version);
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(tool => tool.name).sort(), ['fetch', 'search']);
+  assert.deepEqual(tools.map(tool => tool.name).sort(), ['connections', 'fetch', 'search']);
   assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
   const { resources } = await client.listResources();
-  assert.deepEqual(resources.map(row => row.uri).sort(), catalog.map(row => row.markdown).sort());
+  assert.deepEqual(resources.map(row => row.uri).sort(), [graphUri, ...catalog.map(row => row.markdown)].sort());
+  await checkGraph(client);
+  await checkDocuments(client);
+});
+
+/** @param {Client} client @returns {Promise<void>} Follow the walkthrough across incoming and outgoing links. */
+async function checkGraph(client) {
+  const resource = await client.readResource({ uri: graphUri });
+  assert.deepEqual(JSON.parse(resource.contents[0].text), graph);
+  const query = async (id, relation) => (await client.callTool({ name: 'connections', arguments: { id, relation } })).structuredContent;
+  const toyota = '/case-studies/toyota-production-system-andon-cord/';
+  const topic = await query(toyota);
+  assert.ok(topic.scopeLimit && topic.competingReadings.length);
+  assert.ok(topic.connections.some(edge => edge.neighbor.id === '/andon/' && edge.direction === 'incoming'));
+  assert.ok((await query('/andon/', 'guides')).connections.some(edge => edge.neighbor.id === '/guides/andon/'));
+  assert.ok((await query('D3', 'primaryCompetency')).connections.some(edge => edge.neighbor.id === toyota));
+  assert.ok((await query(toyota, 'citation')).connections.some(edge => edge.neighbor.url.includes('lean.org')));
+  const invalid = await client.callTool({ name: 'connections', arguments: { id: '/about/what-you-will-do/' } });
+  assert.equal(invalid.isError, true);
+}
+
+/** @param {Client} client @returns {Promise<void>} Verify document reads, search relevance and safe failure modes. */
+async function checkDocuments(client) {
   const search = await client.callTool({ name: 'search', arguments: { query: 'Therac 25', limit: 1 } });
   const [hit] = search.structuredContent.results;
   assert.equal(hit.id, '/case-studies/therac-25/');
@@ -74,7 +98,7 @@ test('installed MCP bundle advertises verified read-only tools and serves only p
   const resource = await client.readResource({ uri: paper.markdown });
   assert.equal(text, resource.contents[0].text);
   assert.equal(text, readFileSync('dist/agents/show-your-work/index.md', 'utf8'));
-});
+}
 
 test('rebuilds reuse identical releases and increment once on a content change', t => {
   const dir = mkdtempSync(join(tmpdir(), 'cm-rebuild-'));
@@ -105,4 +129,40 @@ test('rebuilds reuse identical releases and increment once on a content change',
   assert.notEqual(next.hash, first.hash);
   history.push({ tag_name: 'mcp-v' + next.version, assets: [{ ...release.assets[0], digest: 'sha256:' + next.hash }] });
   assert.deepEqual(rebuild(), next);
+});
+
+test('knowledge graph closes over public resources with typed, attributable edges', () => {
+  const nodes = new Map(graph['@graph'].map(n => [n['@id'], n]));
+  assert.equal(nodes.size, graph['@graph'].length);
+  assert.deepEqual([...nodes.values()].filter(n => n.resourceId).map(n => n.resourceId).sort(), catalog.map(d => d.id).sort());
+  const relations = Object.keys(graph['@context']).filter(k => graph['@context'][k]['@type'] === '@id');
+  const byType = type => [...nodes.values()].filter(n => n['@type'] === type);
+  for (const node of nodes.values()) {
+    assert.ok(node.name && node['@type'] && node['@id'].startsWith('https://'));
+    for (const key of relations) {
+      const targets = [node[key] || []].flat();
+      assert.equal(new Set(targets).size, targets.length);
+      for (const target of targets) assert.ok(nodes.has(target), key + ' points outside the graph: ' + target);
+    }
+  }
+  assert.equal(byType('Competency').length, 5);
+  assert.equal(byType('LearningPath').length, 5);
+  for (const path of byType('LearningPath')) assert.ok(path.includesResource.length > 0);
+  for (const doc of byType('CaseStudy')) assert.ok(doc.citation.length && doc.primaryCompetency.length && doc.scopeLimit);
+  for (const node of byType('DesignBrief')) assert.ok(node.evidenceAnchor.length && node.hasGuide.length);
+  for (const node of byType('Prototype')) assert.ok(node.evidenceAnchor.length);
+  const guides = JSON.parse(readFileSync('src/data/learning-guides.json', 'utf8'));
+  for (const guide of guides) {
+    const page = nodes.get('https://capabilitymatters.org/guides/' + guide.id + '/');
+    assert.deepEqual(page.nextGuide || [], guide.next.map(id => 'https://capabilitymatters.org/guides/' + id + '/'));
+  }
+  const overview = nodes.get('https://capabilitymatters.org/agents/');
+  assert.ok(overview.programLink.includes('https://education.jhu.edu/masters-programs/master-of-education-in-learning-design-and-technology/'));
+  assert.ok(overview.programLink.some(link => link.includes('learning-engineering-next-generation-systems-concentration')));
+  assert.doesNotMatch(JSON.stringify(graph), /about\/what-you-will-do|claude\.ai\/new|replay\/artifacts|localhost:|candidate\.html|\/Users\//);
+  assert.ok(discovery.includes(graphUri));
+  const guideText = readFileSync('dist/agents/agents/index.md', 'utf8');
+  for (const target of [...overview.programLink, '/agents/agent-guide.pdf', 'registry.modelcontextprotocol.io', 'capability-matters.mcpb', graphUri]) {
+    assert.ok(guideText.includes(target), 'Missing walkthrough link ' + target);
+  }
 });

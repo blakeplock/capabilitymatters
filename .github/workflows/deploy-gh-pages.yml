@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Print and validate the two-page guide
+        run: CHROME_BINARY="$(command -v google-chrome)" node scripts/print-agent-guide.mjs
       - name: Look up previous MCP releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,12 +43,15 @@ jobs:
           npm run build:mcp -- "$RUNNER_TEMP/releases.json"
           npm run test:mcp
           cp .mcp-build/snapshot.sha256 dist/agents/snapshot.sha256
+          cp dist/agents/graph.jsonld dist/agents/agent-guide.pdf .mcp-build/
       - uses: actions/upload-artifact@v4
         with:
           name: mcp-release
           path: |
             .mcp-build/capability-matters.mcpb
             .mcp-build/server.json
+            .mcp-build/graph.jsonld
+            .mcp-build/agent-guide.pdf
             .mcp-build/snapshot.sha256
           if-no-files-found: error
           include-hidden-files: true

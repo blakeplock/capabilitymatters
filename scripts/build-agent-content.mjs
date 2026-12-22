@@ -3,6 +3,7 @@ import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { load } from 'cheerio';
 import { NodeHtmlMarkdown } from 'node-html-markdown';
+import { writeGraph } from "./knowledge-graph.mjs";
 import { renderResourceAbout } from '../src/lib/resource-about.mjs';
 
 const converter = new NodeHtmlMarkdown({ bulletMarker: '-', blockElements: ['summary', 'dt', 'dd'] });
@@ -35,20 +36,22 @@ function eligible($, url) {
 
 /** @param {import('cheerio').CheerioAPI} $ @param {URL} url @param {Set<string>} paths @returns {string} Retain evidence links and strip UI and inactive pages. */
 function markdown($, url, paths) {
-  const body = $('main h1,main .resource-about').length ? $('main') : $('body');
+  // Preserve authored path filters and evidence markup for the graph.
+  const body = ($('main h1,main .resource-about').length ? $('main') : $('body')).clone();
   body.find('h1').each((_, el) => {
     const heading = $(el);
     heading.find('br').replaceWith(' ');
     if (heading.text().trim() === $('head title').text().split(' · ')[0].trim()) heading.remove();
     else heading.replaceWith($('<p>').text(heading.text().trim()));
   });
-  body.find('nav[aria-label=Primary],script,style,template,svg,canvas,iframe,dialog,noscript,button,input,textarea,select,[hidden],[aria-hidden=true],.sr-only,.ask-row,.ask-ai,.ai-critique,.skip,.print-reflection,.paper-contents,.guide-nav,.resource-about>summary,.resource-about-hint').remove();
+  body.find('nav[aria-label=Primary],script,style,template,svg,canvas,iframe,dialog,noscript,button,input,textarea,select,[hidden],[aria-hidden=true],.sr-only,.agent-guide .folio,.ask-row,.ask-ai,.ai-critique,.skip,.print-reflection,.paper-contents,.guide-nav,.resource-about>summary,.resource-about-hint').remove();
   body.find('a[href]').each((_, el) => {
     const link = $(el);
     const target = new URL(link.attr('href'), url);
     const local = target.origin === url.origin;
     if (!/^https?:$/.test(target.protocol)
         || (local && !paths.has(target.pathname.replace(/index\.html$/, ''))
+          && !['/agents/graph.jsonld', '/agents/catalog.json', '/llms.txt', '/agents/agent-guide.pdf'].includes(target.pathname)
           && !/^\/(papers\/show-your-work|capability-matters-casebook-draft|LENS_Overview_Aug2026)\.pdf$/.test(target.pathname))) {
       link.replaceWith(link.contents());
     } else {
@@ -87,9 +90,13 @@ export function buildAgentContent(root, site) {
     catalog.push({ id, title, category: category(id), summary, url: url.href, markdown: new URL(file, site).href });
   }
   writeFileSync(join(root, 'agents/catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
+  writeGraph(root, pages, catalog);
   const lines = ['# Capability Matters', '', '> Learning engineering, human capability and system performance.',
     '', 'Cite the source page linked in each document. Keep competing explanations and evidence limits with case claims. Simulations and design proposals do not establish learning outcomes.',
+    '', '[How agents use Capability Matters](' + new URL('agents/', site) + ')',
+    '', '[Johns Hopkins M.Ed. in Learning Design and Technology](https://education.jhu.edu/masters-programs/master-of-education-in-learning-design-and-technology/)',
     '', '[JSON catalog](' + new URL('agents/catalog.json', site) + ')',
+    '', '[Knowledge graph (JSON-LD)](' + new URL('agents/graph.jsonld', site) + ')',
     '', '[Install the offline MCP server](https://github.com/wrgr/capabilitymatters/tree/main/mcp)'];
   for (const group of ['Overview', 'Readings', 'Case studies', 'Experiments', 'Prototypes', 'Learning guides']) {
     lines.push('', '## ' + group, '');

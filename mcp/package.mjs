@@ -41,7 +41,7 @@ async function bundle(version) {
   writeFileSync(output + '/manifest.json', JSON.stringify({ ...template, version }, null, 2));
   const { metafile } = await build({
     entryPoints: ['mcp/server.mjs'], platform: 'node', target: 'node22', format: 'cjs',
-    bundle: true, metafile: true, outfile: output + '/server.cjs',
+    bundle: true, metafile: true, loader: { '.jsonld': 'json' }, outfile: output + '/server.cjs',
   });
 
   // Include the notices for bundled code without shipping node_modules or any site source.

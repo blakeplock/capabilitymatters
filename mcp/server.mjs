@@ -3,10 +3,11 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import manifest from '../.mcp-build/manifest.json' with { type: 'json' };
+import graph from '../dist/agents/graph.jsonld';
 import documents from '../.mcp-build/documents.json' with { type: 'json' };
 
 const server = new McpServer({ name: manifest.name, version: manifest.version }, {
-  instructions: 'Search Capability Matters, then fetch a document by id. Cite its canonical URL. Preserve evidence limits and distinguish simulations from observed outcomes.',
+  instructions: 'Search Capability Matters, then fetch a document by id. Use connections to trace citations and related resources. Cite the canonical source URL. Preserve evidence limits and distinguish simulations from observed outcomes.',
 });
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const byId = new Map(documents.map(doc => [doc.id, doc]));
@@ -79,6 +80,53 @@ for (const doc of documents) {
   server.registerResource(doc.id, doc.markdown, { title: doc.title, description: doc.summary, mimeType },
     () => ({ contents: [{ uri: doc.markdown, text: doc.text, mimeType }] }));
 }
+
+const graphUri = graph['@context']['@vocab'].slice(0, -1);
+const graphType = 'application/ld+json';
+server.registerResource('knowledge-graph', graphUri, {
+  title: 'Capability Matters knowledge graph', mimeType: graphType,
+  description: 'Teaching paths, public resources, design briefs, case competencies and references.',
+}, () => ({ contents: [{ uri: graphUri, mimeType: graphType, text: JSON.stringify(graph) }] }));
+
+const nodes = new Map(graph['@graph'].map(node => [node['@id'], node]));
+const predicates = Object.keys(graph['@context']).filter(key => graph['@context'][key]['@container'] === '@set');
+
+/** @param {object} node @returns {object} Keep document IDs usable by fetch and graph-only identifiers usable by connections. */
+function describe(node) {
+  return { id: node.resourceId || node['@id'], type: node['@type'], name: node.name, url: node['@id'] };
+}
+
+server.registerTool('connections', {
+  description: manifest.tools[2].description + ' Pass a search id, a graph URL or a competency code such as D3. Evidence anchors motivate a design and do not validate it.',
+  annotations,
+  inputSchema: {
+    id: z.string().min(1).max(2048),
+    relation: z.enum(predicates).optional(),
+    offset: z.number().int().nonnegative().default(0),
+  },
+}, ({ id, relation, offset }) => {
+  const node = nodes.get(byId.get(id)?.url || id) || nodes.get(graphUri + '#' + id);
+  if (!node) return { isError: true, content: [{ type: 'text', text: 'Unknown graph node. Use an id from search or connections.' }] };
+  const results = [];
+  for (const source of nodes.values()) {
+    for (const key of relation ? [relation] : predicates) {
+      for (const target of source[key] || []) {
+        if (source !== node && target !== node['@id']) continue;
+        results.push({
+          relation: key, direction: source === node ? 'outgoing' : 'incoming',
+          neighbor: describe(source === node ? nodes.get(target) : source),
+          sourcePage: source.sourcePage || source['@id'],
+        });
+      }
+    }
+  }
+  results.sort((a, b) => a.direction === b.direction ? 0 : a.direction === 'outgoing' ? -1 : 1);
+  return response({
+    node: describe(node), scopeLimit: node.scopeLimit, disclosures: node.disclosures,
+    competingReadings: node.competingReadings, connections: results.slice(offset, offset + 20),
+    nextOffset: offset + 20 < results.length ? offset + 20 : null,
+  });
+});
 
 server.connect(new StdioServerTransport()).catch(error => {
   console.error('Capability Matters failed to start', error);
