@@ -8,7 +8,7 @@ const posts = (await getCollection("field-notes"))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 // Pre-render MDX bodies so we can show them inline
 const rendered = await Promise.all(

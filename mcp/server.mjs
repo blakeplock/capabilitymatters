@@ -2,7 +2,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import manifest from './manifest.json' with { type: 'json' };
+import manifest from '../.mcp-build/manifest.json' with { type: 'json' };
 import documents from '../.mcp-build/documents.json' with { type: 'json' };
 
 const server = new McpServer({ name: manifest.name, version: manifest.version }, {

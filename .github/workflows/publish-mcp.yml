@@ -1,35 +1,13 @@
-# Publish an explicitly requested, tested offline snapshot without storing publisher credentials.
+# Publish the archive tested by the deployment and reconcile interrupted Registry submissions.
 name: Publish Capability Matters MCP
-on: workflow_dispatch
+on: workflow_call
 
 permissions:
   contents: read
-concurrency: capability-matters-mcp
 
 jobs:
-  build:
-    if: github.ref == 'refs/heads/main' && github.repository == 'wrgr/capabilitymatters'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run build && npm run build:mcp && npm run test:mcp
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mcp-release
-          path: |
-            .mcp-build/capability-matters.mcpb
-            .mcp-build/server.json
-          if-no-files-found: error
-          include-hidden-files: true
   release:
-    needs: build
+    if: github.ref == 'refs/heads/main' && github.repository == 'wrgr/capabilitymatters'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -37,16 +15,34 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: mcp-release
-      - name: Publish verified bundle
+      - name: Wait for the matching public snapshot
+        run: |
+          set -euo pipefail
+          for attempt in {1..45}; do
+            if curl -fsSL --max-time 10 "https://capabilitymatters.org/agents/snapshot.sha256?$GITHUB_RUN_ID-$attempt" -o live.sha256 &&
+               cmp -s snapshot.sha256 live.sha256; then
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::The public site did not serve this build's snapshot."
+          exit 1
+      - name: Publish or verify the matching GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version=$(jq -r .version server.json)
-          echo "$(jq -r '.packages[0].fileSha256' server.json)  capability-matters.mcpb" | sha256sum -c -
+          version=$(jq -er .version server.json)
+          hash=$(jq -er '.packages[0].fileSha256' server.json)
+          echo "$hash  capability-matters.mcpb" | sha256sum -c -
+          if gh release view "mcp-v$version" --repo "$GITHUB_REPOSITORY" --json assets > existing.json; then
+            jq -e --arg digest "sha256:$hash" '.assets[] | select(.name=="capability-matters.mcpb" and .digest==$digest)' existing.json > /dev/null
+            echo "Already released v$version with identical contents."
+            exit 0
+          fi
           gh release create "mcp-v$version" capability-matters.mcpb server.json \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Capability Matters MCP $version" \
-            --notes "Read-only offline search and full-text access to public Capability Matters resources. [Installation and examples](https://github.com/wrgr/capabilitymatters/tree/$GITHUB_SHA/mcp)"
+            --notes "Read-only offline access to public Capability Matters resources. [Installation and examples](https://github.com/wrgr/capabilitymatters/tree/$GITHUB_SHA/mcp)"
   register:
     needs: release
     runs-on: ubuntu-latest
@@ -57,11 +53,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: mcp-release
-      - name: Check public release and publish its metadata to the official MCP Registry
+      - name: Verify the public archive and register any missing version
         run: |
           set -euo pipefail
-          curl -fsSL --retry 4 "$(jq -r '.packages[0].identifier' server.json)" -o published.mcpb
+          curl -fsSL --retry 4 --retry-all-errors "$(jq -er '.packages[0].identifier' server.json)" -o published.mcpb
           cmp capability-matters.mcpb published.mcpb
+          endpoint="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -r '.name | @uri' server.json)/versions/$(jq -r .version server.json)"
+          status=$(curl -sSL --retry 3 -o record.json -w '%{http_code}' "$endpoint")
+          if [[ $status == 200 ]]; then
+            jq -e --slurpfile expected server.json '.server.packages[0].fileSha256 == $expected[0].packages[0].fileSha256 and ._meta["io.modelcontextprotocol.registry/official"].status == "active"' record.json
+            echo "Matching version is already registered."
+            exit 0
+          fi
+          [[ $status == 404 ]] || { echo "Registry returned $status"; exit 1; }
           curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
           echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  publisher.tar.gz' | sha256sum -c -
           tar xzf publisher.tar.gz mcp-publisher

@@ -1,40 +1,60 @@
+# Build the public site and its offline MCP snapshot from one revision.
 name: Deploy Astro site to gh-pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
+# Let a release finish before the next deployment replaces its content.
 concurrency:
   group: gh-pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'wrgr/capabilitymatters'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: package-lock.json
-
-      # The prebuild step (scripts/validate_mdx_refs.py) is standard-library
-      # Python only, so the runner's preinstalled python3 suffices.
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro site
-        run: npm run build
-
+      - run: npm ci
+      - run: npm run build
+      - name: Look up previous MCP releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s 'add // []' > "$RUNNER_TEMP/releases.json"
+      - name: Package and test the same public content before deployment
+        run: |
+          npm run build:mcp -- "$RUNNER_TEMP/releases.json"
+          npm run test:mcp
+          cp .mcp-build/snapshot.sha256 dist/agents/snapshot.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-release
+          path: |
+            .mcp-build/capability-matters.mcpb
+            .mcp-build/server.json
+            .mcp-build/snapshot.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          overwrite: true
+      - name: Reject a stale deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -44,3 +64,10 @@ jobs:
           force_orphan: true
           enable_jekyll: false
           cname: capabilitymatters.org
+
+  publish:
+    needs: deploy
+    permissions:
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/publish-mcp.yml

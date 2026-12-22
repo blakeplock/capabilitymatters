@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -45,6 +45,7 @@ test('installed MCP bundle advertises verified read-only tools and serves only p
     command: config.command, args: config.args.map(arg => arg.replace('${__dirname}', dir)), cwd: dir,
   }));
   t.after(() => client.close());
+  assert.equal(client.getServerVersion().version, registry.version);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ['fetch', 'search']);
   assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
@@ -73,4 +74,35 @@ test('installed MCP bundle advertises verified read-only tools and serves only p
   const resource = await client.readResource({ uri: paper.markdown });
   assert.equal(text, resource.contents[0].text);
   assert.equal(text, readFileSync('dist/agents/show-your-work/index.md', 'utf8'));
+});
+
+test('rebuilds reuse identical releases and increment once on a content change', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'cm-rebuild-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  cpSync('mcp', join(dir, 'mcp'), { recursive: true });
+  cpSync('dist/agents', join(dir, 'dist/agents'), { recursive: true });
+  symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'dir');
+  const history = [];
+  /** @returns {{version:string,hash:string}} Simulate the release API with prior bundle digests. */
+  function rebuild() {
+    writeFileSync(join(dir, 'history.json'), JSON.stringify(history));
+    execFileSync(process.execPath, ['mcp/package.mjs', 'history.json'], { cwd: dir });
+    const record = JSON.parse(readFileSync(join(dir, '.mcp-build/server.json'), 'utf8'));
+    const hash = readFileSync(join(dir, '.mcp-build/snapshot.sha256'), 'utf8').trim();
+    assert.equal(hash, record.packages[0].fileSha256);
+    return { version: record.version, hash };
+  }
+  const first = rebuild();
+  const release = {
+    tag_name: 'mcp-v' + first.version,
+    assets: [{ name: 'capability-matters.mcpb', digest: 'sha256:' + first.hash }],
+  };
+  history.push(release, { tag_name: 'mcp-v99.0.0', draft: true }, { tag_name: 'other-v9.0.0' });
+  assert.deepEqual(rebuild(), first);
+  appendFileSync(join(dir, 'dist/agents/index.md'), '\nA new public claim.\n');
+  const next = rebuild();
+  assert.equal(next.version, first.version.replace(/\d+$/, n => String(Number(n) + 1)));
+  assert.notEqual(next.hash, first.hash);
+  history.push({ tag_name: 'mcp-v' + next.version, assets: [{ ...release.assets[0], digest: 'sha256:' + next.hash }] });
+  assert.deepEqual(rebuild(), next);
 });
