@@ -1,0 +1,21 @@
+{
+  "manifest_version": "0.3",
+  "name": "capability-matters",
+  "display_name": "Capability Matters",
+  "version": "1.0.0",
+  "description": "Search Capability Matters cases, learning guides, experiments and prototypes offline.",
+  "author": { "name": "Capability Matters", "url": "https://capabilitymatters.org/" },
+  "homepage": "https://capabilitymatters.org/",
+  "repository": { "type": "git", "url": "https://github.com/wrgr/capabilitymatters" },
+  "documentation": "https://github.com/wrgr/capabilitymatters/tree/main/mcp",
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server.cjs"] }
+  },
+  "compatibility": { "runtimes": { "node": ">=22.12.0" } },
+  "tools": [
+    { "name": "search", "description": "Find relevant public teaching resources by topic or title." },
+    { "name": "fetch", "description": "Read a resource in Markdown with its original citation URL." }
+  ]
+}

@@ -35,3 +35,6 @@ data/cache/lifecycle/
 
 # LLM101 is rebuilt from maintained source before Astro dev/build.
 public/llm101/explorer/
+
+# Local, offline MCP release artifacts
+.mcp-build/

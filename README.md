@@ -12,6 +12,10 @@ shared IEEE ICICLE / Learning Engineering Commons corpus (reading list, practice
 catalog, events calendar, community roster) lives at
 [lecommons.org](https://lecommons.org) and is linked to, not duplicated, here.
 
+## Agent access
+
+The production build generates [llms.txt](https://capabilitymatters.org/llms.txt), a [JSON catalog](https://capabilitymatters.org/agents/catalog.json) and citable Markdown. See the [MCP installation and release guide](mcp/README.md) for offline search, client setup and tests.
+
 ## Content organization
 
 The primary menu is Home, Approach, Case Studies, Experiments, Prototypes,

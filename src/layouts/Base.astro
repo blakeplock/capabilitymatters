@@ -34,6 +34,7 @@ const bodyClass = [pageTheme === "warm" ? "dark-shell warm-shell" : pageTheme ==
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={base + "favicon.svg"} />
+    {import.meta.env.PROD && <link rel="alternate" type="text/plain" title="Capability Matters for agents" href={base + "llms.txt"} />}
     <slot name="head" />
     <link rel="stylesheet" href={base + "resource-about.css"} />
     <link rel="stylesheet" href={base + "accessibility/shared.css"} />

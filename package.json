@@ -27,7 +27,9 @@
     "test:workshop": "node tests/test_workshop_browser.mjs",
     "check:resource-guidance": "python3 scripts/check-resource-guidance.py",
     "test:resource-guidance": "python3 -m unittest discover -s tests -p 'test_resource_guidance.py'",
-    "test:scorecards:browser": "node tests/test_scorecard_browser.mjs"
+    "test:scorecards:browser": "node tests/test_scorecard_browser.mjs",
+    "build:mcp": "node mcp/package.mjs",
+    "test:mcp": "node --test tests/test_mcp.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
@@ -38,8 +40,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@vitejs/plugin-react": "^4.7.0",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.27.7",
+    "node-html-markdown": "^2.0.0",
     "playwright": "^1.64.0",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "zod": "^4.6.7"
   }
 }
